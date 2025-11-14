@@ -43,7 +43,7 @@ const Navbar = () => {
     <>
       <nav
         className={
-          "fixed w-full flex flex-col h-fit  top-0 left-0 right-0 z-[999]  "
+          "fixed w-full flex flex-col h-fit  top-0 left-0 right-0 z-[9999]  "
         }
       >
         <motion.div
@@ -72,17 +72,17 @@ const Navbar = () => {
           />
         </div>
 
-        <AnimatePresence mode="sync">
+        <AnimatePresence mode="wait">
           {menuOpen && (
-            <motion.div className="w-full  max-w-screen-3xl  place-self-center">
+            <motion.div className="w-full  max-w-screen-3xl place-self-center">
               <motion.div
                 exit={{ opacity: 0, transition: { delay: 0.8 } }}
-                className="z-50 flex flex-col gap-4  w-fit  place-self-end  pb-12 md:pb-16 xl:pb-20 px-4 md:px-6 lg:px-10 "
+                className="z-50 flex flex-col gap-4 w-fit  place-self-end  pb-12 md:pb-16 xl:pb-20 px-4 md:px-6 lg:pr-10 xl:pr-16 2xl:pr-16 "
               >
                 <MainLinks closeNavbar={() => setMenuOpen(!menuOpen)} />
 
                 <Divider />
-                <div className="w-full  flex flex-row items-center justify-end gap-4 md:gap-10 2xl:gap-12 px-2">
+                <div className="w-full  flex flex-row items-center justify-end gap-4 md:gap-6 2xl:gap-8 px-2">
                   <SocialLink
                     title="facebook"
                     id={0}
@@ -132,7 +132,7 @@ export const MainLinks = ({ closeNavbar }) => {
   const [hovering, setHovering] = useState(null);
 
   return (
-    <motion.div className="flex-col flex items-end justify-end w-full uppercase font-medium tracking-wider h-fit  py-4   ">
+    <motion.div className="flex-col flex items-end justify-end w-full h-fit py-4">
       {LINKS.map((link) => (
         <NavbarLink
           closeNavbar={closeNavbar}
@@ -150,7 +150,7 @@ export const SocialLink = ({ title, link, id }) => {
   return (
     <MagneticButton amount={[5, 1.5]}>
       <motion.a
-        className="text-lg sm:text-xl md:text-2xl 2xl:text-3xl font-light tracking-wider text-neutral-content "
+        className="text-base sm:text-md md:text-lg 2xl:text-xl font-light tracking-wider text-neutral-content "
         initial={{ opacity: 0, y: "30%", filter: "blur(5px)" }}
         animate={{ opacity: 0.65, y: 0, filter: "blur(0px)" }}
         exit={{

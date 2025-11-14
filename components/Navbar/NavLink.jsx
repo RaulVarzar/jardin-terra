@@ -53,7 +53,7 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
       onMouseEnter={() => setHovering(id)}
       onMouseLeave={() => setHovering(null)}
       onClick={() => handleClick(link)}
-      className="relative overflow-hidde px-1 py-3 lg:py-4 flex flex-row items-center cursor-pointer"
+      className="relative overflow-hidde px-1 py-2  xl:py-3 flex flex-row items-center cursor-pointer"
     >
       <motion.div
         className="overflow-hidden flex flex-row items-center gap-4  w-fit"
@@ -72,7 +72,7 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
           animate="animate"
           exit="exit"
           custom={id}
-          className="flex items-center h-full leading-none text-neutral-content kanit opacity-95 active:scale-90 hover:opacity-100  tracking-wider text-3xl md:text-4xl lg:text-6xl"
+          className="flex items-center h-full leading-none text-neutral-content kanit font-light active:scale-90 hover:opacity-100  tracking-wide text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl"
         >
           {title}
         </motion.span>

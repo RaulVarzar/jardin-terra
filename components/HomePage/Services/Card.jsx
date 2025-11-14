@@ -10,26 +10,25 @@ const Card = ({ item, onClick }) => {
   const { id, title, photo, descriptions } = item;
 
   return (
-    <motion.div className="grid relative bg-secondary h-full shadow-lg group max-lg:grid-rows-7 lg:grid-cols-7 z-50  w-[90vw] xl:w-[85vw] 3xl:w-[80vw]  max-w-screen-xl pb-8 p-3 md:p-4 lg:p-4  rounded-2xl lg:rounded-3xl ">
+    <motion.div className="flex flex-col lg:flex-row relative bg-primary h-full  w-fit shadow-sm action-border group z-50 lg:max-h-[640px] xl:max-h-[720px] 2xl:max-h-[800px]  pb-8 p-3 md:p-4 lg:p-6 rounded-2xl lg:rounded-3xl ">
       <ExpandButton setSelectedId={onClick} />
 
-      <div className="-z-[10] touch-none h-full w-full overflow-hidden max-sm:row-span-3 sm:max-lg:row-span-4 lg:row-span-1 lg:col-span-3 2xl:col-span-4 rounded-[12px]  md:rounded-[20px] lg:rounded-[16px] ">
+      <div className="-z-[10] touch-none h-full lg:w-[25vw] max-w-[600px] w-full overflow-hidden shadow-md lg:aspect-square aspect-5/4 rounded-[12px]  md:rounded-[20px] lg:rounded-[16px] ">
         <Blur delay={0.7} duration={1.5} className="w-full h-full">
-          <motion.div layoutId={photo} className="w-full h-full relative">
+          <motion.div layoutId={photo} className="w-full h-full relative ">
             <Image
               src={`/images/${photo}.webp`}
               alt="project-img"
               fill={true}
-              style={{ objectFit: "cover" }}
-              sizes="(max-width: 768px) 80vw, 100vw"
-              className="undraggable"
+              // sizes="(max-width: 768px) 80vw, 100vw"
+              className="undraggable object-cover "
               loading="lazy"
             />
           </motion.div>
         </Blur>
       </div>
 
-      <div className="z-0 touch-pan-y flex flex-col justify-start lg:justify-center gap-6 px-1 py-6 mx-auto overflow-auto lg:gap-8 sm:py-8 md:px-5 xl:px-12 max-sm:row-span-4 sm:max-lg:row-span-3 lg:col-span-4 xl:col-span-3">
+      <div className="z-0 touch-pan-y w-fit max-w-md xl:max-w-lg 2xl:max-w-xl 3xl:max-w-3xl flex flex-col justify-start lg:justify-center gap-6 px-1 py-6 mx-auto overflow-auto lg:gap-8 sm:py-6 md:px-5 xl:px-8 ">
         <div className="flex flex-col md:gap-1 xl:gap-2">
           <motion.h1 layoutId={title} className="p-0 pb-2 sm:pb-4  my-0">
             <SplitLinesAnimation
@@ -61,7 +60,7 @@ export const ExpandButton = ({ setSelectedId }) => {
   return (
     <motion.span
       onClick={setSelectedId}
-      className="text-2xl md:text-3xl z-50  absolute max-lg:bottom-2  rounded-full right-6 lg:top-4 xl:top-4 xl:right-5  transition duration-300   text-base-content hover:brightness-150 2xl:scale-110"
+      className="text-xl xl:text-2xl 3xl:text-3xl z-50  absolute max-lg:bottom-2  rounded-full right-6 lg:top-4 xl:top-4 xl:right-5  transition duration-300   text-base-content hover:brightness-150 2xl:scale-110"
     >
       <MagneticButton magnify={1.05} amount={[6, 6]}>
         <span className="w-full h-full hover:bg-secondary z-50 flex items-center justify-center p-4 md:p-4  rounded-full">

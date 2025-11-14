@@ -35,7 +35,7 @@ const ActionButton = ({
       animate="visible"
       variants={buttonVariants}
       whileHover="hover"
-      className={`text-base-content origin-center w-fit ${buttonColor} overflow-hidden rounded-full cursor-pointer shadow-md group ${className}`}
+      className={`text-base-content origin-center w-fit ${buttonColor} action-border overflow-hidden rounded-full cursor-pointer  shadow-accent shadow-sm group ${className}`}
       {...props}
     >
       <Link

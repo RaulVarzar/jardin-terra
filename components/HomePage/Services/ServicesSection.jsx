@@ -21,7 +21,10 @@ const ServicesSection = () => {
       <div className="relative flex flex-col items-start gap-3 sm:gap-4 lg:gap-6 2xl:gap-8 ">
         <Header />
 
-        <motion.div ref={carouselRef} className=" -mt-[60vh] w-full pt-[15vh]">
+        <motion.div
+          ref={carouselRef}
+          className="relative bg-blue-40 -mt-[20vh] w-full pt-[15vh]"
+        >
           <CarouselSharedOverlay />
         </motion.div>
       </div>

@@ -3,13 +3,14 @@ import {
   motion,
   AnimatePresence,
   LayoutGroup,
-  useScroll,
   useTransform,
   useMotionValue,
+  useVelocity,
 } from "framer-motion";
 import { SERVICES } from "../../utils/data";
 import Card from "./Card";
-import ExpandedCardMobile from "./ExpandedCard/ExpandedCardMobile";
+import ExpandedCard from "./ExpandedCard/ExpandedCard";
+import ProgressBar from "./ProgressBar";
 
 /**
  * SharedLayoutPreview
@@ -66,9 +67,11 @@ export default function CarouselSharedOverlay() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const x = useMotionValue(0); // for tracking the progress of the draggable carousel
+
   return (
     <LayoutGroup>
-      <div className="relative ">
+      <div className="relative">
         {/* DRAGGABLE CAROUSEL (preview cards live here) */}
         <motion.div
           ref={containerRef}
@@ -76,8 +79,9 @@ export default function CarouselSharedOverlay() {
         >
           <motion.div
             ref={trackRef}
-            className="flex gap-4  sm:gap-8 md:gap-10 xl:gap-12  cursor-grab  max-sm:min-h-[600px] max-md:min-h-[60vh] 2xl:min-h-[70vh] active:cursor-grabbing w-full flex-row"
+            className="flex gap-4  sm:gap-8 md:gap-10 xl:gap-12  cursor-grab  active:cursor-grabbing w-full flex-row"
             drag="x"
+            style={{ x }}
             dragConstraints={constraints}
             dragTransition={{ bounceDamping: 60, bounceStiffness: 300 }}
           >
@@ -99,14 +103,14 @@ export default function CarouselSharedOverlay() {
           {activeId && (
             <motion.div
               key="overlay"
-              className="fixed inset-0 z-[9999] flex items-center justify-center"
+              className="fixed inset-0 z-[99999] flex items-center justify-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
               {/* backdrop */}
               <motion.div
-                className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+                className="absolute inset-0 bg-black/40 z-[99999] backdrop-blur-[6px]"
                 onClick={() => setActiveId(null)}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -117,13 +121,13 @@ export default function CarouselSharedOverlay() {
               {/* expanded content uses the same layoutId as the preview */}
               <motion.div
                 layoutId={`card-${activeId}`}
-                className="relative z-[999]"
+                className="relative z-[9999999]"
               >
                 {/* Expanded card content */}
                 {(() => {
                   const card = SERVICES.find((c) => c.id === activeId);
                   return (
-                    <ExpandedCardMobile
+                    <ExpandedCard
                       item={card}
                       onClick={() => setActiveId(null)}
                     />
@@ -133,6 +137,7 @@ export default function CarouselSharedOverlay() {
             </motion.div>
           )}
         </AnimatePresence>
+        <ProgressBar progress={x} limit={constraints.left} />
       </div>
     </LayoutGroup>
   );

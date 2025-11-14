@@ -49,7 +49,7 @@ const Step = ({ step, id, activeStep }) => {
     >
       <AnimatePresence>
         {activeStep === id + 1 && (
-          <motion.div className="flex-col flex gap-2  w-full z-0 md:gap-3 lg:gap-4 xl:gap-6">
+          <motion.div className="flex-col flex gap-2  w-full z-0 md:gap-3 lg:gap-4 xl:gap-12 2xl:gap-16">
             <div className="flex flex-row">
               {/* <Index id={id} /> */}
               <Title text={title} />
@@ -90,7 +90,7 @@ export const Title = ({ text }) => {
       exitDelay={0.1}
       exitToTop
       className={
-        "text-2xl min-w-full leading-none w-full md:text-3xl lg:text-3xl xl:text-5xl 2xl:text-7xl uppercase font-black text-neutral-content"
+        "text-2xl min-w-full leading-none w-full md:text-3xl lg:text-4xl xl:text-6xl 2xl:text-8xl uppercase font-black text-neutral-content"
       }
     />
   );
@@ -106,7 +106,7 @@ export const Description = ({ text }) => {
       exitDuration={0.4}
       exitToTop
       className={
-        "max-w-3xl xl:max-w-4xl relative w-full brightness-75 text-base md:text-md xl:text-lg 3xl:text-xl tracking-wide leading-snug text-neutral-content font-light"
+        "max-w-3xl relative w-full  xl:ml-12 2xl:ml-16 3xl:ml-20 brightness-75 opacity-80 text-base md:text-md xl:text-lg 3xl:text-2xl tracking-wide leading-tight text-neutral-content font-light"
       }
     />
   );

@@ -8,13 +8,15 @@ import Footer from "/components/HomePage/Footer.jsx";
 import SustainabilitySection from "/components/HomePage/Sustainability/SustainabilitySection.jsx";
 import Navbar from "/components/Navbar/Navbar.jsx";
 import ScrollBar from "/components/ScrollBar.jsx";
+import StickyNav from "/components/HomePage/StickyNav.jsx";
 
 const Home = () => {
   return (
     <SmoothScroll>
       {/* <ScrollBar /> */}
-      <Navbar />
-      <div className="h-full   z-50 relative  bg-accent">
+      {/* <StickyNav /> */}
+      <div className="z-50 relative bg-accent">
+        <Navbar />
         <HeroSection />
         <ServicesSection />
         <StepsSection />

@@ -227,6 +227,14 @@ body::-webkit-scrollbar {
     100% 50% / 100% 100% repeat-x;
 }
 
+.action-border {
+  @apply border-base-content border-opacity-35 border;
+}
+
+.action-border-hover {
+  @apply hover:border-opacity-85 transition-all duration-300;
+}
+
 .fade-horizontal {
   -webkit-mask: linear-gradient(
       to right,

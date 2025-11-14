@@ -1,19 +1,34 @@
-import { motion } from "framer-motion";
+import { motion, useTransform, useMotionValue } from "framer-motion";
+import { useRef, useLayoutEffect, useState } from "react";
 
-const ProgressBar = ({ isVisible, width }) => {
+const ProgressBar = ({ progress, limit }) => {
+  const trackRef = useRef(null);
+  const [trackWidth, setTrackWidth] = useState(0);
+
+  // measure the slider width
+  useLayoutEffect(() => {
+    if (trackRef.current) {
+      setTrackWidth(trackRef.current.offsetWidth);
+    }
+  }, []);
+
+  const dotSize = 16; // w-4 = 16px
+  const travelDistance = trackWidth - dotSize / 2;
+
+  // map progress to pixels
+  const x = useTransform(progress, [0, limit], [0, travelDistance]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { delay: 0.2 } }}
-      exit={{ opacity: 0 }}
-      key={isVisible}
-      className="absolute left-0 right-0 flex items-center justify-start h-2 mx-auto bg-opacity-50 rounded-md bg-base-300 max-w-80 xl:max-w-xl bottom-10"
+    <div
+      ref={trackRef}
+      className="w-80 lg:w-96 h-2 relative bg-base-content bg-opacity-50  mx-auto rounded-full mt-12"
     >
+      {/* dot */}
       <motion.div
-        style={{ width }}
-        className="absolute z-50 h-1 rounded-full bg-neutral-content "
-      ></motion.div>
-    </motion.div>
+        style={{ x }}
+        className="absolute -top-1/2 -translate-y-1/2 w-2 h-4 rounded-full bg-base-content shadow"
+      />
+    </div>
   );
 };
 

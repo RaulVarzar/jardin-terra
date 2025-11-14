@@ -5,9 +5,10 @@ import SplitLinesAnimation from "../../utils/SplitLinesAnimation.jsx";
 import ActionButton from "../../utils/ActionButton.jsx";
 
 import { PiPlantDuotone } from "react-icons/pi";
+import MagneticButton from "../../MagneticButton.jsx";
 
 const Header = ({ scrollYProgress }) => {
-  const y = useTransform(scrollYProgress, [0, 0.7], ["0vh", "-20vh"]);
+  const y = useTransform(scrollYProgress, [0, 0.7], ["0vh", "20vh"]);
   const scale = useTransform(scrollYProgress, [0, 0.7], ["100%", "93%"]);
   const opacity = useTransform(scrollYProgress, [0.8, 0.9], ["100%", "0%"]);
 
@@ -36,13 +37,15 @@ const Header = ({ scrollYProgress }) => {
           offset={70}
           className="w-fit max-md:mx-auto"
         >
-          <ActionButton
-            href="/contact"
-            text="Începe un proiect"
-            icon={PiPlantDuotone}
-            buttonColor="bg-secondary-content"
-            textColor="text-neutral-content"
-          />
+          <MagneticButton amount={[15, 10]}>
+            <ActionButton
+              href="/contact"
+              text="Începe un proiect"
+              icon={PiPlantDuotone}
+              buttonColor="bg-secondary-content"
+              textColor="text-neutral-content"
+            />
+          </MagneticButton>
         </FadeIn>
       </div>
 
