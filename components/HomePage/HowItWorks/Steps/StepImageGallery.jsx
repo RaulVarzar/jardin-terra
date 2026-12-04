@@ -1,22 +1,22 @@
 import { motion, useTransform, useSpring } from "framer-motion";
 
-const Tree = ({ steps, scrollProgress }) => {
+const StepImageGallery = ({ steps, scrollProgress }) => {
   return (
-    <motion.div className="md:h-screen max-w-3xl z-10 flex flex-col gap-12 max-md:w-full px-2 max-md:pt-6 md:px-12 md:w-1/2 xl:px-16 items-center justify-center">
-      <motion.div className="w-full max-w-3xl max-h-[clamp(0px,80vh,800px)] relative aspect-square h-full xl:h-[70vh] 2xl:h-[65vh]">
-        <ImageSlideshow steps={steps} scrollProgress={scrollProgress} />
+    <motion.div className=" max-w-3xl z-10 flex flex-col max-md:w-full p-6">
+      <motion.div className="w-full max-w-3xl max-h-[clamp(0px,86vh,1100px)] border  relative aspect-5/4 sm:aspect-4/5 h-full ">
+        <StepImageSlideshow steps={steps} scrollProgress={scrollProgress} />
       </motion.div>
     </motion.div>
   );
 };
 
-export default Tree;
+export default StepImageGallery;
 
-const ImageSlideshow = ({ steps, scrollProgress }) => {
+const StepImageSlideshow = ({ steps, scrollProgress }) => {
   return (
-    <div className="w-full h-full grid overflow-hidden rounded-3xl xl:rounded-[48px]">
+    <div className="w-full h-full grid  overflow-hidden rounded-3xl xl:rounded-[36px]">
       {steps.map((step, i) => (
-        <SlideshowImage
+        <StepSlideshowImage
           key={step.title}
           step={step}
           index={i}
@@ -28,7 +28,7 @@ const ImageSlideshow = ({ steps, scrollProgress }) => {
   );
 };
 
-const SlideshowImage = ({ step, index, total, scrollProgress }) => {
+const StepSlideshowImage = ({ step, index, total, scrollProgress }) => {
   const start = index / total;
   const end = (index + 1) / total + 0.02;
 
@@ -37,7 +37,7 @@ const SlideshowImage = ({ step, index, total, scrollProgress }) => {
     [start, end],
     index === total - 1
       ? ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]
-      : ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"]
+      : ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"],
   );
 
   return (

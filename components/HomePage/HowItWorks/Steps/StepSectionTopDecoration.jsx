@@ -1,6 +1,6 @@
 import { motion, useMotionTemplate, useTransform } from "framer-motion";
 
-const RoundedTop = ({ scrollProgress }) => {
+const StepSectionTopDecoration = ({ scrollProgress }) => {
   const clipPathRoundness = useTransform(scrollProgress, [0, 1], [10, 70]);
   const clipPathOffset = useTransform(scrollProgress, [0, 1], [110, 105]);
   const clipPath = useMotionTemplate`ellipse(65% ${clipPathRoundness}% at 50% ${clipPathOffset}%)`;
@@ -15,4 +15,4 @@ const RoundedTop = ({ scrollProgress }) => {
   );
 };
 
-export default RoundedTop;
+export default StepSectionTopDecoration;

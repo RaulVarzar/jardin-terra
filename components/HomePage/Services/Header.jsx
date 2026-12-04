@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { useScroll, motion, useTransform, useInView } from "framer-motion";
-import { FadeIn, TextFadeIn, TextReveal } from "../../utils/animations";
+import { useScroll, motion, useTransform } from "framer-motion";
 import CharacterReveal from "./CharacterReveal";
 
 const Header = () => {
@@ -9,50 +8,61 @@ const Header = () => {
 
   const { scrollYProgress: totalProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 0.85", "0.95 end"],
+    offset: ["start 0.75", "end"],
   });
 
-  const { scrollYProgress: revealProgress } = useScroll({
+  const { scrollYProgress: characterRevealProgress } = useScroll({
     target: trackedRef,
-    offset: ["start end", "end"],
+    offset: ["start 0.45", " end "],
+  });
+
+  const { scrollYProgress: titleProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.9", "start 0"],
   });
 
   const { scrollYProgress: exitProgress } = useScroll({
     target: sectionRef,
-    offset: ["end", "end start"],
+    offset: ["end 0.6", "end 0.45"],
   });
 
-  const exitOpacity = useTransform(exitProgress, [0.5, 1], ["100%", "80%"]);
-  const exitScale = useTransform(exitProgress, [0.5, 1], ["100%", "96%"]);
-  const exitY = useTransform(totalProgress, [0, 1], ["10vh", "-3vh"]);
-
-  const isInView = useInView(sectionRef, { margin: "0% 0% -70% 0%" });
+  const exitOpacity = useTransform(exitProgress, [0, 1], [1, 0]);
+  const exitY = useTransform(totalProgress, [0, 1], ["30vh", "-5vh"]);
+  const titleY = useTransform(titleProgress, [0.3, 0.8], ["110%", "0%"]);
+  const dividerScaleX = useTransform(titleProgress, [0.35, 1], [0, 1]);
+  const contentOpacity = useTransform(titleProgress, [0.5, 0.9], [0, 1]);
 
   return (
-    <motion.div ref={sectionRef} className=" relative">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        className=" relative"
-      >
+    <motion.div ref={sectionRef} className="relative">
+      <motion.div className="relative ">
         <motion.div
-          style={{ opacity: exitOpacity, scale: exitScale, y: exitY }}
-          className=" pt-[5vh] pb-[5vh]  min-h-screen -mt-[50vh] will-change-transform sticky top-0 flex flex-col items-center justify-center gap-4 lg:gap-6 2xl:gap-8 mx-auto -z-0 w-screen "
+          style={{ opacity: exitOpacity, y: exitY }}
+          className=" pt-[5vh] min-h-screen -mt-[90vh] px-2 sm:px-4 lg:px-10 xl:px-16 2xl:px-24 will-change-transform sticky top-0 flex flex-col items-start justify-center gap-4 lg:gap-6 2xl:gap-8 mx-auto -z-0 w-screen "
         >
-          <TextReveal duration={1}>
-            <motion.h3 className=" font-bold text-2xl leading-none tracking-wide text-center lg:text-3xl xl:text-4xl 2xl:text-5xl 3xl:text-6xl text-neutral-content">
+          <div className="overflow-hidden ">
+            <motion.h3
+              style={{ y: titleY }}
+              className="font-black leading-none tracking-wide text-left text-[9vw] max-w-[80vw] big-shoulders text-neutral-content"
+            >
               SERVICIILE NOASTRE
             </motion.h3>
-          </TextReveal>
-          <TextFadeIn duration={0.8} threshold={5}>
-            <motion.div className="max-w-sm sm:max-w-lg md:max-w-3xl lg:max-w-4xl xl:max-w-5xl px-8">
-              <CharacterReveal progress={revealProgress} />
+          </div>
+          <motion.div className="flex w-full flex-col items-start gap-4 lg:gap-6 2xl:gap-8">
+            <motion.div
+              style={{ scaleX: dividerScaleX }}
+              className="h-[1px] w-full origin-left bg-neutral-content/20"
+            />
+
+            <motion.div
+              style={{ opacity: contentOpacity }}
+              className="max-w-sm sm:max-w-lg md:max-w-3xl lg:max-w-4xl xl:max-w-5xl px-1 lg:px-2"
+            >
+              <CharacterReveal progress={characterRevealProgress} />
             </motion.div>
-          </TextFadeIn>
+          </motion.div>
         </motion.div>
         <div
-          className="h-[150vh] mt-[20vh] mb-[0vh] w-0"
+          className="h-[120vh] mt-[10vh] mb-[0vh] w-0 bg-red-500"
           ref={trackedRef}
         ></div>
       </motion.div>

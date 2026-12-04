@@ -1,21 +1,29 @@
-@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Gidole&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"); */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+.dm-mono {
+  font-family: var(--font-dm-mono), monospace;
+}
+
+.big-shoulders {
+  font-family: var(--font-big-shoulders), sans-serif;
+}
+
 html,
 body {
-  font-family: "Inria Sans", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
 }
 
 h1,
 h2,
 h3,
 .kanit {
-  font-family: "Kanit", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
 }
 
 .line {
@@ -147,14 +155,16 @@ body::-webkit-scrollbar {
 }
 
 .negative-shadow {
-  box-shadow: rgba(80, 70, 68, 0.4) 0px 1px 1px 0px,
+  box-shadow:
+    rgba(80, 70, 68, 0.4) 0px 1px 1px 0px,
     rgba(33, 67, 41, 0.04) 0px 4px 6px 0px,
     rgba(145, 163, 133, 0.05) 0px 2px 0px 0px inset;
 }
 
 .button-shadow {
   background-color: #202022;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 1px 2px 0px,
+  box-shadow:
+    rgba(0, 0, 0, 0.35) 0px 1px 2px 0px,
     rgba(0, 0, 0, 0.2) 0px 3px 6px 0px,
     rgba(0, 0, 0, 0.6) 0px -3px 0px 0px inset;
 }
@@ -180,7 +190,8 @@ body::-webkit-scrollbar {
   stroke-linejoin: round;
   stroke-width: 2;
   /* Define the transition for transforming the Stroke */
-  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+  transition:
+    stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
     stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -203,7 +214,8 @@ body::-webkit-scrollbar {
 }
 
 .cursor-drag {
-  cursor: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 94'%3E%3Cdefs%3E%3Cstyle%3E .cls-1 %7B fill: %23fff; %7D .cls-2 %7B letter-spacing: 0em; %7D .cls-3 %7B letter-spacing: -.02em; %7D .cls-4 %7B fill: %23231f20; font-family: TwCenMT-Bold, 'Tw Cen MT'; font-size: 16.59px; font-weight: 700; %7D %3C/style%3E%3C/defs%3E%3Ccircle class='cls-1' cx='32' cy='32' r='64'/%3E%3Ctext class='cls-4' transform='translate(10.73 36.8)'%3E%3Ctspan x='0' y='0'%3EDR%3C/tspan%3E%3Ctspan class='cls-3' x='20.21' y='0'%3EA%3C/tspan%3E%3Ctspan class='cls-2' x='31.29' y='0'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E")
+  cursor:
+    url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 94'%3E%3Cdefs%3E%3Cstyle%3E .cls-1 %7B fill: %23fff; %7D .cls-2 %7B letter-spacing: 0em; %7D .cls-3 %7B letter-spacing: -.02em; %7D .cls-4 %7B fill: %23231f20; font-family: TwCenMT-Bold, 'Tw Cen MT'; font-size: 16.59px; font-weight: 700; %7D %3C/style%3E%3C/defs%3E%3Ccircle class='cls-1' cx='32' cy='32' r='64'/%3E%3Ctext class='cls-4' transform='translate(10.73 36.8)'%3E%3Ctspan x='0' y='0'%3EDR%3C/tspan%3E%3Ctspan class='cls-3' x='20.21' y='0'%3EA%3C/tspan%3E%3Ctspan class='cls-2' x='31.29' y='0'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E")
       16 16,
     pointer;
 }
@@ -228,7 +240,7 @@ body::-webkit-scrollbar {
 }
 
 .action-border {
-  @apply border-base-content border-opacity-35 border;
+  @apply border-base-content border-opacity-20 border;
 }
 
 .action-border-hover {

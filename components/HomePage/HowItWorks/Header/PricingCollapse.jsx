@@ -31,7 +31,7 @@ const PricingCollapse = () => {
   }
 
   return (
-    <motion.div className="mx-auto w-full gap-1 flex flex-col md:w-8/12 ">
+    <motion.div className="mx-auto w-full gap-1 flex flex-col md:w-9/12 ">
       {PRICING.map((item, i) => (
         <AccordionItem
           key={item.title}
@@ -74,7 +74,7 @@ const AccordionItem = ({ i, item, active, setActive }) => {
       initial={{ opacity: 0, filter: "blur(2px)" }}
       animate={{ opacity: 1, filter: "blur(0px)" }}
       transition={{ duration: 0.9, delay: 0.4 + i * 0.2 }}
-      className="flex flex-col py-4 2xl:py-5  max-w-lg 2xl:max-w-xl mx-auto w-full border-b border-base-content border-opacity-30 last-of-type:border-none"
+      className="flex flex-col  py-4 2xl:py-5   mx-auto w-full border-b border-base-content border-opacity-30 last-of-type:border-none"
     >
       <motion.div
         onClick={() => setActive(isActive ? null : i)}
@@ -83,7 +83,7 @@ const AccordionItem = ({ i, item, active, setActive }) => {
           (isActive ? " opacity-100" : "opacity-70 hover:opacity-100")
         }
       >
-        <motion.h1 className="text-md  font-medium text-neutral-content leading-tight tracking-wide sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl ">
+        <motion.h1 className="text-md  font-semibold text-neutral-content leading-tight tracking-wide sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl ">
           {item.title}
         </motion.h1>
         <motion.span

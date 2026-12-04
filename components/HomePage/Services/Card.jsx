@@ -1,29 +1,73 @@
 import { Blur } from "../../utils/animations";
-import { motion } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import MagneticButton from "../../MagneticButton";
 import Image from "next/image";
 import SplitLinesAnimation from "../../utils/SplitLinesAnimation";
+import { useEffect, useRef, useState } from "react";
 
 import { BiExpandAlt } from "react-icons/bi";
 
-const Card = ({ item, onClick }) => {
+const Card = ({ item, onClick, carouselX, carouselViewport }) => {
   const { id, title, photo, descriptions } = item;
+  const cardRef = useRef(null);
+  const [parallaxMetrics, setParallaxMetrics] = useState(null);
+
+  useEffect(() => {
+    const measureCard = () => {
+      const card = cardRef.current;
+      const viewport = carouselViewport.current;
+      if (!card || !viewport) return;
+
+      const cardRect = card.getBoundingClientRect();
+      const viewportRect = viewport.getBoundingClientRect();
+
+      setParallaxMetrics({
+        offset: cardRect.left - viewportRect.left - carouselX.get(),
+        cardWidth: cardRect.width,
+        viewportWidth: viewport.clientWidth,
+      });
+    };
+
+    measureCard();
+    window.addEventListener("resize", measureCard);
+    return () => window.removeEventListener("resize", measureCard);
+  }, [carouselX, carouselViewport]);
+
+  const parallaxInputRange = parallaxMetrics
+    ? [
+        -parallaxMetrics.offset - parallaxMetrics.cardWidth,
+        parallaxMetrics.viewportWidth - parallaxMetrics.offset,
+      ]
+    : [-1, 0];
+  const imageX = useTransform(
+    carouselX,
+    parallaxInputRange,
+    parallaxMetrics ? [52, -52] : [0, 0],
+  );
 
   return (
-    <motion.div className="flex flex-col lg:flex-row relative bg-primary h-full  w-fit shadow-sm action-border group z-50 lg:max-h-[640px] xl:max-h-[720px] 2xl:max-h-[800px]  pb-8 p-3 md:p-4 lg:p-6 rounded-2xl lg:rounded-3xl ">
+    <motion.div
+      ref={cardRef}
+      className="flex flex-col lg:flex-row relative bg-primary h-full  w-fit shadow-sm action-border  group z-50 lg:min-h-[600px] max-sm:max-w-[360px] lg:max-h-[640px] xl:max-h-[720px] 2xl:max-h-[800px] p-2 md:p-3  rounded-[14px] md:rounded-[20px] "
+    >
       <ExpandButton setSelectedId={onClick} />
 
-      <div className="-z-[10] touch-none h-full lg:w-[25vw] max-w-[600px] w-full overflow-hidden shadow-md lg:aspect-square aspect-5/4 rounded-[12px]  md:rounded-[20px] lg:rounded-[16px] ">
+      <div className="-z-[10] touch-none h-full lg:w-[30vw]  w-full overflow-hidden shadow-md lg:aspect-4/5 aspect-square rounded-[10px]  md:rounded-[16px] ">
         <Blur delay={0.7} duration={1.5} className="w-full h-full">
-          <motion.div layoutId={photo} className="w-full h-full relative ">
-            <Image
-              src={`/images/${photo}.webp`}
-              alt="project-img"
-              fill={true}
-              // sizes="(max-width: 768px) 80vw, 100vw"
-              className="undraggable object-cover "
-              loading="lazy"
-            />
+          <motion.div layoutId={photo} className="w-full h-full relative">
+            <motion.div
+              style={{ x: imageX, scale: 1.16 }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={`/images/${photo}.webp`}
+                alt="project-img"
+                fill={true}
+                // sizes="(max-width: 768px) 80vw, 100vw"
+                className="undraggable object-cover"
+                loading="lazy"
+              />
+            </motion.div>
           </motion.div>
         </Blur>
       </div>
@@ -36,7 +80,7 @@ const Card = ({ item, onClick }) => {
               duration={1}
               stagger={0.1}
               once={false}
-              className="max-md:text-pretty md:text-balance uppercase text-2xl font-bold leading-none md:text-3xl  lg:text-4xl  2xl:text-5xl text-neutral-content"
+              className="max-md:text-pretty big-shoulders tracking-wide md:text-balance uppercase  font-bold leading-none text-3xl md:text-5xl lg:text-6xl 2xl:text-7xl text-neutral-content"
             />
           </motion.h1>
 

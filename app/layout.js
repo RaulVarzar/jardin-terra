@@ -1,4 +1,4 @@
-import { Poppins } from "next/font/google";
+import { Big_Shoulders_Display, DM_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -6,6 +6,18 @@ const poppins = Poppins({
   display: "swap",
   variable: "--font-poppins",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-dm-mono",
+  weight: ["300", "400", "500"],
+});
+const bigShoulders = Big_Shoulders_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-big-shoulders",
+  weight: "variable",
 });
 
 export const metadata = {
@@ -15,9 +27,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="emerald">
+    <html lang="en" data-theme="black">
       <head>{/* <meta name="theme-color" content="#db5945"></meta> */}</head>
-      <body>{children}</body>
+      <body
+        className={`${poppins.variable} ${bigShoulders.variable} ${dmMono.variable}`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

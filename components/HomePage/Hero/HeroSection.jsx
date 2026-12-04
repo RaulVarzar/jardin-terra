@@ -30,10 +30,7 @@ function HeroSection({}) {
 
   return (
     <>
-      <div
-        className="relative z-10  bg-gradient-to-b from-primary-content via-primary-content/90 to-transparent"
-        id="home"
-      >
+      <div className="relative z-10  bg-primary-content " id="home">
         {/* <motion.div
         style={{ opacity: bgOpacity }}
         className="absolute inset-0 bg-primary-content"
@@ -43,7 +40,7 @@ function HeroSection({}) {
           className=" w-full relative items-center min-h-screen   "
         >
           <div className="flex flex-col h-full justify-stretch gap-y-4 md:gap-y-8 lg:gap-y-10 2xl:gap-y-16 3xl:gap-y-20 ">
-            <motion.div className="flex px-4 sm:px-6 md:px-12 mx-auto stick top-0  max-md:min-h-[50vh] md:max-2xl:px-12 2xl:max-w-screen-2xl 3xl:max-w-screen-3xl flex-col will-change-transform  pt-[12vh]  md:pt-20 lg:pt-24 2xl:py-28 xl:items-start items-center w-full h-full  gap-2  justify-between   grow xl:gap-2 ">
+            <motion.div className="flex px-4 sm:px-6 md:px-12 mx-auto sticky top-0  max-md:min-h-[50vh] md:max-2xl:px-12 2xl:max-w-screen-2xl 3xl:max-w-screen-3xl flex-col will-change-transform  pt-[12vh]  md:pt-20 lg:pt-24 2xl:py-28 xl:items-start items-center w-full h-full  gap-2  justify-between   grow xl:gap-2 ">
               <Header scrollYProgress={sectionScrollProgress} />
               {/* <ChevronButton opacity={chevronOpacity} /> */}
             </motion.div>

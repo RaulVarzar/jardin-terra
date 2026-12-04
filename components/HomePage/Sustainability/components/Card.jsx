@@ -36,7 +36,7 @@ const Card = ({ item, id, numberOfCards, scrollYProgress }) => {
   const clipPathLeftRight = useTransform(
     cardProgress,
     [0, 0.55],
-    isMobile ? [15, 0] : [5, 0]
+    isMobile ? [15, 0] : [5, 0],
   );
   const borderRadius = useTransform(cardProgress, [0, 0.3], ["2vw", "2vw"]);
   const clipPath = useMotionTemplate`inset(0% ${clipPathLeftRight}% 0% ${clipPathLeftRight}% round ${borderRadius})`;
@@ -97,7 +97,7 @@ export const CardImage = ({ link, progress }) => {
   const clipPathLeftRight = useTransform(
     progress,
     [0, 0.55],
-    isMobile ? [15, 0] : [10, 0]
+    isMobile ? [15, 0] : [10, 0],
   );
   const clipPathTopBottom = useTransform(progress, [0, 1], [5, 0]);
 

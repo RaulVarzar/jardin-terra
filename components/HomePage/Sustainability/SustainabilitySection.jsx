@@ -1,44 +1,17 @@
 "use client";
 
 import {
+  useMotionTemplate,
   useScroll,
   useTransform,
   motion,
-  useMotionTemplate,
-  useInView,
 } from "framer-motion";
 import { useRef } from "react";
-import Card from "./components/Card";
 import Accordion from "./components/Accordion";
-import { TextReveal } from "../../utils/animations";
+import Header from "./components/Header";
+import Description from "./components/Description";
+import Photos from "./components/Photos";
 import useScreenWidth from "../../utils/useScreenWidth";
-import Image from "next/image";
-import AnimatedRows from "../../utils/AnimatedRows";
-import SplitLinesAnimation from "../../utils/SplitLinesAnimation";
-
-const TOPICS = [
-  {
-    title: "Susținem amenajările sustenabile",
-    description:
-      " Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate.",
-    image: "sustenabilitate.jpg",
-    color: "bg-secondary",
-  },
-  {
-    title: "Natura este casa noastră",
-    description:
-      "Ne iubim munca la fel de mult cum iubim și mediul care ne înconjoară. De aceea, îl ocrotim și îl cinstim prin tot ceea ce facem, de la tehnologiile utilizate în procesul de proiectare, la materialele naturale folosite și impactul lucrărilor noastre asupra naturii. Ne asigurăm că fiecare spațiu verde pe care îl proiectăm și amenajăm este ecologic și sănătos atât pentru oamenii care beneficiază de el, cât și pentru celelalte viețuitoare, precum insecte sau animale.",
-    image: "natura.jpg",
-    color: "bg-primary-content",
-  },
-  {
-    title: "Spații verzi si grădini sustenabile",
-    description:
-      "Spațiile verzi și grădinile sustenabile necesită o proiectare și o întreținere realizate într-un mod ecologic. Acest lucru înseamnă că ele sunt gestionate astfel încât să minimizeze impactul negativ asupra mediului înconjurător și să contribuie la protejarea și îmbunătățirea sănătății, bunăstării oamenilor și a ecosistemelor. La Jardin Terra, credem că o grădina sustenabilă trebuie proiectată și gestionată astfel încât să fie eficientă din punct de vedere al utilizării resurselor și să minimizeze impactul asupra mediului sau asupra siguranței generațiilor viitoare.",
-    image: "spatii-sustenabile.jpg",
-    color: "bg-secondary-content",
-  },
-];
 
 const Sustainability = () => {
   const isMobile = useScreenWidth();
@@ -47,19 +20,29 @@ const Sustainability = () => {
   // GENERAL SCROLL PROGRESS
   const { scrollYProgress: sectionEnter } = useScroll({
     target: sectionRef,
-    offset: ["start 0.9", "start"],
+    offset: ["start end", "0.1 start"],
   });
-  const { scrollYProgress: titleExit } = useScroll({
+  const { scrollYProgress: topEdgeProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 0.1", "0.05 start"],
+    offset: ["start end", "start -0.1"],
+  });
+  const { scrollYProgress: titleProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.9", "start 0"],
   });
 
-  const titleY = useTransform(titleExit, [0, 1], ["0%", "100%"]);
+  const topRowY = useTransform(titleProgress, [0.4, 0.7], ["110%", "0%"]);
+  const bottomRowY = useTransform(titleProgress, [0.3, 0.7], ["110%", "0%"]);
+  const descriptionY = useTransform(sectionEnter, [0, 1], ["32vh", "0vh"]);
+  const photoY = useTransform(sectionEnter, [0, 1], ["40vh", "0vh"]);
+  const photoYY = useTransform(sectionEnter, [0, 1], ["39vh", "-5vh"]);
+
   const sectionY = useTransform(sectionEnter, [0, 1], ["50vh", "0vh"]);
-  const sectionScale = useTransform(sectionEnter, [0, 1], ["80%", "100%"]);
+  const topEdgeAngle = useTransform(topEdgeProgress, [0.5, 1], ["14vh", "0vh"]);
+  const topEdgeClip = useMotionTemplate`polygon(0 ${topEdgeAngle}, 100% 0, 100% 100%, 0 100%)`;
 
   return (
-    <section ref={sectionRef} className={!isMobile ? "-mt-[30vh] " : ""}>
+    <section ref={sectionRef} className={!isMobile ? "-mt-[135vh]" : ""}>
       <motion.div style={!isMobile && { y: sectionY }}>
         {/* <motion.h1
           style={{ y: titleY }}
@@ -69,12 +52,19 @@ const Sustainability = () => {
         </motion.h1> */}
         <motion.div
           id="sustenabilitate"
+          style={{ clipPath: topEdgeClip }}
           className={
-            "flex flex-col px-3 sm:px-6 md:px-12 lg:px-16 relative justify-center bg-accent-content z-10 shadow-lg rounded-b-3xl pb-[15vh] gap-8 md:gap-12 xl:gap-16 2xl:gap-24  " +
+            "flex flex-col px-3 sm:px-6 md:px-12 lg:px-16 relative justify-center bg-secondary z-10 shadow-lg rounded-b-3xl pb-[15vh] gap-8 md:gap-12 xl:gap-16 2xl:gap-24  " +
             (isMobile ? " mt-36" : " ")
           }
         >
-          <MainContent />
+          <MainContent
+            topRowY={topRowY}
+            bottomRowY={bottomRowY}
+            descriptionY={descriptionY}
+            photoY={photoY}
+            photoYY={photoYY}
+          />
           <Accordion />
         </motion.div>
       </motion.div>
@@ -82,116 +72,26 @@ const Sustainability = () => {
   );
 };
 
-export const MainContent = () => {
+const MainContent = ({
+  topRowY,
+  bottomRowY,
+  descriptionY,
+  photoY,
+  photoYY,
+}) => {
   return (
-    <div className="flex flex-col items-center relative pt-16 md:pt-24 xl:pt-48 gap-y-16 sm:gap-y-24 md:gap-y-32 xl:gap-y-48">
+    <div className="flex flex-col items-center relative pt-16 md:pt-24 xl:pt-48 gap-y-16  sm:gap-y-24 md:gap-y-32 xl:gap-y-48">
       <motion.div
         // style={{ y: titleY, opacity: titleOpacity }}
-        className="max-md:pt-12 md:top-[10vh] 2xl:top-[15vh] w-full max-w-screen-3xl  gap-y-4 items-between justify-start z-10 flex flex-col  "
+        className="max-md:pt-12 md:top-[10vh] 2xl:top-[15vh] w-full  gap-y-4 items-between justify-start z-10 flex flex-col  "
       >
-        <Header />
+        <div className="flex flex-col px-3 sm:px-8 lg:flex-row gap-y-4 justify-start max-w-[2200px] mx-auto w-full items-start text-center lg:text-left">
+          <Description descriptionY={descriptionY} />
+          <Header topRowY={topRowY} bottomRowY={bottomRowY} />
+        </div>
       </motion.div>
 
-      <Photos />
-    </div>
-  );
-};
-
-// TO DO !!!!!!!!!!!!
-// MODIFICA ANIMATIILE DE TEXT SA PORNEASCA DOAR CAND ELEMENTUL E IN VIEW
-
-const Header = () => {
-  const description =
-    "Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate.";
-
-  return (
-    <div className="flex flex-col  px-3 sm:px-8 lg:flex-row gap-y-4 justify-start items-start text-center lg:text-left">
-      <SplitLinesAnimation
-        initialDelay={0.1}
-        duration={1.3}
-        text={"Susținem amenajările sustenabile"}
-        className="font-black text-5xl  max-w-4xl w-fit leading-none tracking- uppercase  sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl 2xl:text-7xl text-neutral-content"
-      />
-      <div className=" flex justify-end grow items-end pt-4 md:pt-6 xl:pt-8 ">
-        <span className="max-w-3xl xl:max-w-4xl  opacity-75">
-          <SplitLinesAnimation
-            duration={1.2}
-            initialDelay={0.3}
-            text={description}
-            className="text-base sm:text-md   max-md:pl-4 md:text-lg 2xl:text-xl  text-pretty text-center md:text-right leading-tight sm:leading-snug md:tracking-wide text-neutral-content  font-light  "
-          />
-        </span>
-      </div>
-    </div>
-  );
-};
-
-export const Photos = () => {
-  const cardsRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: cardsRef,
-    offset: ["start end", "end 0"],
-  });
-
-  const { scrollYProgress: exitProgress } = useScroll({
-    target: cardsRef,
-    offset: ["0.25 start", "end start"],
-  });
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "17%"]);
-
-  const exitLeft = useTransform(exitProgress, [0, 1], ["0%", "-15%"]);
-  const exitRight = useTransform(exitProgress, [0, 1], ["-15%", "-25%"]);
-
-  const isInView = useInView(cardsRef, { margin: "-15%" });
-  const clipVariants = {
-    hidden: {
-      clipPath: "inset(90% 0% 0% 0% round 2vw)", // fully covered
-    },
-    show: {
-      clipPath: "inset(0% 0% 0% 0% round 2vw)", // fully revealed
-      transition: {
-        duration: 2.1,
-        ease: [0.7, 0, 0.3, 1],
-      },
-    },
-  };
-
-  return (
-    <div
-      ref={cardsRef}
-      className="relative w-full px-2 flex gap-y-12 gap-x-12 xl:gap-y-24 flex-col lg:flex-row items-center justify-center z-20 mx-auto pb-12 min-h-scree"
-    >
-      <motion.div
-        // style={{ y: exitLeft }}
-        variants={clipVariants}
-        initial="hidden"
-        animate={isInView && "show"}
-        className="lg:w-1/2 h-full  max-w-2xl overflow-hidden aspect-video xl:aspect-square"
-      >
-        <motion.img
-          style={{ y: imageY, scale: 1.22 }}
-          src="/images/sustenabilitate/main.jpg"
-          alt="sustenabilitate-img-1"
-          className="w-full h-full object-cover "
-        />
-      </motion.div>
-      <motion.div
-        // style={{ y: exitRight }}
-        variants={clipVariants}
-        initial="hidden"
-        animate={isInView && "show"}
-        className="lg:w-1/2 h-full max-w-2xl overflow-hidden aspect-video xl:aspect-square -translate-y-[15%]"
-      >
-        <motion.img
-          style={{ y: imageY, scale: 1.22 }}
-          src="/images/sustenabilitate/main2.jpg"
-          alt="sustenabilitate-img-2"
-          className="w-full h-full object-cover"
-        />
-      </motion.div>
-      {/* <Accordion /> */}
+      <Photos photoY={photoY} photoYY={photoYY} />
     </div>
   );
 };

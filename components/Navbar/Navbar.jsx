@@ -1,7 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
+import { useRef, useState } from "react";
 import ToggleButton from "./ToggleButton";
 
 import { NavbarLink } from "./NavLink";
@@ -38,6 +43,21 @@ const menuVariants = {
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const previousScrollY = useRef(0);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const scrollDelta = current - previousScrollY.current;
+
+    if (current < 50) {
+      setNavVisible(true);
+    } else if (Math.abs(scrollDelta) > 2) {
+      setNavVisible(scrollDelta < 0);
+    }
+
+    previousScrollY.current = current;
+  });
 
   return (
     <>
@@ -61,16 +81,25 @@ const Navbar = () => {
                 }
           }
           transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-          className="absolute w-full h-full transition-colors duration-500  bg-primary-content"
+          className="absolute w-full h-full transition-colors duration-500  bg-primary-content border-b border-opacity-40 border-base-content"
         />
 
-        <div className="flex flex-row w-full items-center  max-w-screen-3xl  mx-auto justify-between z-50  py-0 md:py-3  xl:py-5  px-4 md:px-6 lg:px-10 ">
+        <motion.div
+          animate={{
+            y: navVisible || menuOpen ? 0 : "-120%",
+            opacity: navVisible || menuOpen ? 1 : 0,
+          }}
+          transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          className="flex flex-row w-full items-center max-w-screen-3xl mx-auto justify-between z-50 py-0 md:py-3 xl:py-5 px-4 md:px-6 lg:px-10"
+        >
           <Logo menuOpen={menuOpen} closeMenu={() => setMenuOpen(false)} />
-          <ToggleButton
-            toggleMenu={() => setMenuOpen(!menuOpen)}
-            menuOpen={menuOpen}
-          />
-        </div>
+          <div className="flex items-center gap-1 md:gap-3">
+            <ToggleButton
+              toggleMenu={() => setMenuOpen(!menuOpen)}
+              menuOpen={menuOpen}
+            />
+          </div>
+        </motion.div>
 
         <AnimatePresence mode="wait">
           {menuOpen && (

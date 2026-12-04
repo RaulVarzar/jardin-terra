@@ -2,7 +2,7 @@ import SmoothScroll from "/components/SmoothScroll";
 
 import HeroSection from "/components/HomePage/Hero/HeroSection.jsx";
 import ServicesSection from "/components/HomePage/Services/ServicesSection.jsx";
-import StepsSection from "/components/HomePage/HowIsWorks/StepsSection.jsx";
+import HowItWorksSection from "/components/HomePage/HowItWorks/HowItWorksSection.jsx";
 import ContactSection from "/components/HomePage/Contact/ContactSection.jsx";
 import Footer from "/components/HomePage/Footer.jsx";
 import SustainabilitySection from "/components/HomePage/Sustainability/SustainabilitySection.jsx";
@@ -19,7 +19,7 @@ const Home = () => {
         <Navbar />
         <HeroSection />
         <ServicesSection />
-        <StepsSection />
+        <HowItWorksSection />
         <SustainabilitySection />
       </div>
       <ContactSection />

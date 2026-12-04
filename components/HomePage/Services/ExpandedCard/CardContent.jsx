@@ -10,7 +10,7 @@ const CardContent = ({ item }) => {
     <div className="relative h-fit my-auto z-20 flex flex-col  sm:gap-2 px-2 pt-10 pb-4 md:py-12  w-full  md:px-5 xl:px-12 overflow-y-scroll max-w-8xl">
       <motion.h1
         layoutId={title}
-        className="p-0 pb-4 my-0 text-2xl font-semibold uppercase leading-none md:text-4xl xl:text-5xl text-neutral-content"
+        className="p-0 pb-4 my-0  big-shoulders font-semibold uppercase leading-none text-3xl md:text-5xl lg:text-6xl 2xl:text-7xl tracking-wide text-neutral-content"
       >
         {title}
       </motion.h1>

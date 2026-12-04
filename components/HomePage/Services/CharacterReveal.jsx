@@ -6,7 +6,7 @@ const CharacterReveal = ({ progress }) => {
   const splitText = TEXT.split(" ").concat(["  ", "  "]);
 
   return (
-    <p className="flex gap-x-2 gap-y-1 flex-wrap justify-center text-neutral-content leading-4 sm:leading-tight  tracking-tight  font-light text-md md:text-lg xl:text-xl 2xl:text-2xl max-w-2xl xl:max-w-3xl 3xl:max-w-5xl 3xl:text-4xl md:tracking-normal opacity-80 ">
+    <p className="flex gap-x-2 gap-y-1 flex-wrap justify-start text-neutral-content leading-5 sm:leading-tight  tracking-tight  font-light text-md md:text-lg xl:text-xl 2xl:text-2xl max-w-2xl xl:max-w-3xl 3xl:max-w-[820px] 3xl:text-3xl md:tracking-normal opacity-80 ">
       {splitText.map((word, i) => {
         const start = i / splitText.length;
         const end = start + 3 / splitText.length;
@@ -28,7 +28,7 @@ const CharacterReveal = ({ progress }) => {
 };
 
 export const Word = ({ children, range, progress, colored }) => {
-  const opacity = useTransform(progress, range, ["20%", "100%"]);
+  const opacity = useTransform(progress, range, ["10%", "100%"]);
 
   return (
     <motion.span

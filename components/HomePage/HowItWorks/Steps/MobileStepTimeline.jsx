@@ -8,11 +8,11 @@ import {
 import { useRef } from "react";
 import SplitLinesAnimation from "../../../utils/SplitLinesAnimation";
 
-const Steps = ({ steps, activeStep }) => {
+const MobileStepTimeline = ({ steps, activeStep }) => {
   return (
-    <div className="h-full relative lg:w-7/12 grid items-center max-lg:px-4 lg:pr-8  gap-4 my-auto max-h-[960px]">
+    <div className="h-full relative px-4 sm:px-6 xl:px-12 grid items-center max-lg:px-4 lg:pr-8  gap-4 my-auto max-h-[960px]">
       {steps.map((step, i) => (
-        <Step
+        <MobileStep
           activeStep={activeStep}
           step={step}
           steps={steps}
@@ -24,9 +24,9 @@ const Steps = ({ steps, activeStep }) => {
   );
 };
 
-export default Steps;
+export default MobileStepTimeline;
 
-const Step = ({ step, id, activeStep }) => {
+const MobileStep = ({ step, id, activeStep }) => {
   const { title, content } = step;
   const elementRef = useRef(null);
 
@@ -52,9 +52,9 @@ const Step = ({ step, id, activeStep }) => {
           <motion.div className="flex-col flex gap-2  w-full z-0 md:gap-3 lg:gap-4 xl:gap-12 2xl:gap-16">
             <div className="flex flex-row">
               {/* <Index id={id} /> */}
-              <Title text={title} />
+              <MobileStepTitle text={title} />
             </div>
-            <Description text={content} />
+            <MobileStepDescription text={content} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -62,7 +62,7 @@ const Step = ({ step, id, activeStep }) => {
   );
 };
 
-export const Index = ({ id }) => {
+export const MobileStepIndex = ({ id }) => {
   return (
     <motion.span
       initial={{ opacity: 0 }}
@@ -79,7 +79,7 @@ export const Index = ({ id }) => {
   );
 };
 
-export const Title = ({ text }) => {
+export const MobileStepTitle = ({ text }) => {
   return (
     <SplitLinesAnimation
       text={text}
@@ -90,13 +90,13 @@ export const Title = ({ text }) => {
       exitDelay={0.1}
       exitToTop
       className={
-        "text-2xl min-w-full leading-none w-full md:text-3xl lg:text-4xl xl:text-6xl 2xl:text-8xl uppercase font-black text-neutral-content"
+        "text-2xl min-w-full leading-none w-full md:text-3xl big-shoulders lg:text-6xl xl:text-8xl 2xl:text-9xl uppercase font-black text-neutral-content"
       }
     />
   );
 };
 
-export const Description = ({ text }) => {
+export const MobileStepDescription = ({ text }) => {
   return (
     <SplitLinesAnimation
       text={text}

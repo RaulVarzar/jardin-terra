@@ -53,7 +53,7 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
       onMouseEnter={() => setHovering(id)}
       onMouseLeave={() => setHovering(null)}
       onClick={() => handleClick(link)}
-      className="relative overflow-hidde px-1 py-2  xl:py-3 flex flex-row items-center cursor-pointer"
+      className="relative overflow-hidde px-1 flex flex-row items-center  cursor-pointer"
     >
       <motion.div
         className="overflow-hidden flex flex-row items-center gap-4  w-fit"
@@ -61,8 +61,8 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
           hovering && hovering != id
             ? { filter: "blur(2px)", opacity: 0.6 }
             : hovering && hovering === id
-            ? { filter: "blur(0px)", scale: 1.03, x: -48 }
-            : { filter: "blur(0px)", opacity: 1 }
+              ? { filter: "blur(0px)", scale: 1.02 }
+              : { filter: "blur(0px)", opacity: 1 }
         }
         transition={{ duration: 0.3, ease: "easeIn" }}
       >
@@ -72,12 +72,12 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
           animate="animate"
           exit="exit"
           custom={id}
-          className="flex items-center h-full leading-none text-neutral-content kanit font-light active:scale-90 hover:opacity-100  tracking-wide text-2xl md:text-3xl lg:text-4xl 2xl:text-5xl"
+          className="flex items-center h-full leading-tight uppercase text-neutral-content big-shoulders  font-semibold active:scale-90 hover:opacity-100  tracking-wide text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl"
         >
           {title}
         </motion.span>
       </motion.div>
-      <AnimatePresence mode="popLayout">
+      {/* <AnimatePresence mode="popLayout">
         {hovering === id && (
           <motion.div
             layoutId="links"
@@ -93,7 +93,7 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
             <LuLeaf />
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence> */}
     </motion.div>
   );
 };

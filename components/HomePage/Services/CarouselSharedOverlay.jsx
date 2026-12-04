@@ -71,15 +71,15 @@ export default function CarouselSharedOverlay() {
 
   return (
     <LayoutGroup>
-      <div className="relative">
+      <div className="relative ">
         {/* DRAGGABLE CAROUSEL (preview cards live here) */}
         <motion.div
           ref={containerRef}
-          className="overflow-hidden  mx-auto pl-[3vw] w-[95vw] max-w-[2400px]  fade-horizontal"
+          className="overflow-hidden pl-2 sm:pl-4 lg:pl-10 xl:pl-16 2xl:pl-24 w-full 400 fade-horizontal"
         >
           <motion.div
             ref={trackRef}
-            className="flex gap-4  sm:gap-8 md:gap-10 xl:gap-12  cursor-grab  active:cursor-grabbing w-full flex-row"
+            className="flex gap-3  sm:gap-4 md:gap-5 xl:gap-8  cursor-grab  active:cursor-grabbing w-full flex-row"
             drag="x"
             style={{ x }}
             dragConstraints={constraints}
@@ -92,7 +92,14 @@ export default function CarouselSharedOverlay() {
                 layoutId={`card-${card.id}`}
                 onOpen={setActiveId}
               >
-                {({ open }) => <Card item={card} onClick={() => open()} />}
+                {({ open }) => (
+                  <Card
+                    item={card}
+                    onClick={() => open()}
+                    carouselX={x}
+                    carouselViewport={containerRef}
+                  />
+                )}
               </SharedLayoutPreview>
             ))}
           </motion.div>
@@ -137,7 +144,7 @@ export default function CarouselSharedOverlay() {
             </motion.div>
           )}
         </AnimatePresence>
-        <ProgressBar progress={x} limit={constraints.left} />
+        {/* <ProgressBar progress={x} limit={constraints.left} /> */}
       </div>
     </LayoutGroup>
   );

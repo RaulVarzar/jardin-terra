@@ -15,7 +15,7 @@ const variants = {
   },
 };
 
-const ProgressBar = ({ progress, numberOfSteps }) => {
+const StepProgressIndicator = ({ progress, numberOfSteps }) => {
   const divider = 1 / numberOfSteps;
 
   return (
@@ -29,17 +29,17 @@ const ProgressBar = ({ progress, numberOfSteps }) => {
       {Array(numberOfSteps)
         .fill("")
         .map((step, i) => (
-          <ProgressBarDot key={i} i={i} divider={divider} progress={progress} />
+          <StepProgressSegment key={i} i={i} divider={divider} progress={progress} />
         ))}
     </motion.div>
   );
 };
 
-const ProgressBarDot = ({ i, divider, progress }) => {
+const StepProgressSegment = ({ i, divider, progress }) => {
   const scaleX = useTransform(
     progress,
     [i * divider, (i + 1) * divider],
-    [0, 1]
+    [0, 1],
   );
   return (
     <motion.div
@@ -48,10 +48,10 @@ const ProgressBarDot = ({ i, divider, progress }) => {
     >
       <motion.div
         style={{ scaleX }}
-        className="w-full h-full bg-secondary-content absolute  left-0 top-0 origin-left"
+        className="w-full h-full bg-base-content  brightness-85 absolute  left-0 top-0 origin-left"
       />
     </motion.div>
   );
 };
 
-export default ProgressBar;
+export default StepProgressIndicator;

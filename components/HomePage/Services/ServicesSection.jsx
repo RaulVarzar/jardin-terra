@@ -23,7 +23,7 @@ const ServicesSection = () => {
 
         <motion.div
           ref={carouselRef}
-          className="relative bg-blue-40 -mt-[20vh] w-full pt-[15vh]"
+          className="relative -mt-[20vh] w-full bg-accent-content bg-opacity-0 rounded-4xl "
         >
           <CarouselSharedOverlay />
         </motion.div>
