@@ -133,7 +133,7 @@ export const SERVICES = [
   {
     id: "3",
     photo: "gradini-comerciale",
-    title: "Grădini pentru spații comerciale și parcuri industriale",
+    title: "Grădini pentru spații comerciale",
     descriptions: [
       {
         title: "",

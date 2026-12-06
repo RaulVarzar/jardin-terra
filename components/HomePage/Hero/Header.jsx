@@ -16,7 +16,7 @@ const Header = ({ scrollYProgress }) => {
     <motion.div
       // style={isMobile ? null : { y: carouselY, rotate, x: carouselX }}
       style={{ scale, opacity }}
-      className="flex flex-col top-0 lg:flex-row  gap-y-6 max-md:pb-8 sm:pt-6 lg:pt-12 2xl:pt-16 grow w-full items-center md:items-stretch justify-center xl:gap-y-3"
+      className="flex flex-col top-0 lg:flex-row  gap-y-2 max-md:pb-4 sm:pt-6 lg:pt-12 2xl:pt-16 grow w-full items-center md:items-stretch justify-center xl:gap-y-3"
     >
       <div className="flex flex-col w-full gap-y-1 md:gap-y-2 max-lg:text-center text-neutral-content ">
         <Reveal delay={0.5} duration={1.4} offset={130}>
@@ -33,7 +33,7 @@ const Header = ({ scrollYProgress }) => {
         </Reveal>
       </div>
 
-      <div className="flex flex-col sm:max-lg:flex-row pb-2 gap-x-3 md:pb-3 2xl:pb-4 max-lg:px-4 max-lg:text-center text-right gap-2 w-full md:gap-3 xl:gap-4 text-pretty justify-around items-center lg:items-end lg:justify-end max-w-3xl">
+      <div className="flex flex-col sm:max-lg:flex-row pb-2 max-md:gap-y-10 gap-x-3 md:pb-3 2xl:pb-4 max-lg:px-4 max-lg:text-center text-right gap-2 w-full md:gap-3 xl:gap-4 text-pretty justify-around items-center lg:items-end lg:justify-end max-w-3xl">
         <SplitLinesAnimation
           text="Proiectăm spații verzi în armonie cu natura"
           initialDelay={1}

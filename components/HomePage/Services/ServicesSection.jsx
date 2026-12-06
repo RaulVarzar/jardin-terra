@@ -18,7 +18,7 @@ const ServicesSection = () => {
 
   return (
     <section id="servicii">
-      <div className="relative flex flex-col items-start gap-3 sm:gap-4 lg:gap-6 2xl:gap-8 ">
+      <div className="relative flex flex-col items-start gap-2 ">
         <Header />
 
         <motion.div
@@ -69,7 +69,7 @@ export const DragSlider = () => {
       animate="visible"
       exit="exit"
       transition={{ duration: 0.5, ease: [0.5, 0, 0.2, 1] }}
-      className="flex fixed bottom-4 md:bottom-10  z-50  w-fit mx-auto inset-x-0 flex-row gap-2 items-center justify-center"
+      className="flex fixed bottom-4 md:bottom-10 z-50 w-fit mx-auto inset-x-0 flex-row gap-2 items-center justify-center max-sm:hidden"
     >
       {/* <span className="text-2xl font-light tracking-wider">drag</span> */}
       <span className="text-2xl xl:text-3xl">

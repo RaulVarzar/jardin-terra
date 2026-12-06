@@ -24,43 +24,58 @@ export const Steps = ({ steps }) => {
     hidden: { opacity: 0, y: "0" },
     visible: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.5 } },
   };
+  const activeStep = steps.steps[selectedTopic];
 
   return (
     <motion.div
       variants={cardVariants}
       initial="hidden"
       animate="visible"
-      className="flex flex-col items-center justify-center w-full gap-2 mt-10 fade-horizontal"
+      className="mt-10 flex w-full min-w-0 flex-col items-center justify-center gap-2 max-md:mt-0"
     >
-      {/* <h3 className="text-sm font-semibold text-center  tracking-wide uppercase opacity-35 md:text-lg xl:text-xl text-neutral-content">
-        {steps.title}
-      </h3>
-      <AnimatePresence mode="wait">
+      <div className="w-full min-w-0 md:hidden mt-8">
+        <div className="mb-3 flex items-center justify-start gap-3">
+          <button
+            type="button"
+            aria-label="Etapa anterioară"
+            disabled={selectedTopic === 0}
+            onClick={handleDecrease}
+            className="grid size-8 place-items-center text-2xl disabled:opacity-30"
+          >
+            <GoChevronLeft />
+          </button>
+          <span className="text-xs  font-light text-neutral-content/70">
+            {selectedTopic + 1} / {steps.steps.length}
+          </span>
+          <button
+            type="button"
+            aria-label="Etapa următoare"
+            disabled={selectedTopic === steps.steps.length - 1}
+            onClick={handleIncrease}
+            className="grid size-8  place-items-center text-2xl disabled:opacity-30"
+          >
+            <GoChevronRight />
+          </button>
+        </div>
         <motion.div
           key={selectedTopic}
           variants={variants}
           initial="hidden"
           animate="visible"
-          exit="hidden"
-          className="flex flex-col gap-2 overflow-hidden text-neutral-content"
+          className="flex min-w-0 flex-col gap-3 text-neutral-content"
         >
-          <motion.h6 className="mx-auto font-medium leading-tight tracking-wide text-md text-balance md:tracking-wider md:text-xl 2xl:text-2xl w-fit">
-            {steps.steps[selectedTopic].title}
-          </motion.h6>
-          <motion.span className="block pl-4 text-sm font-light text-center leading-snug text-balance md:text-md opacity-70">
-            {steps.steps[selectedTopic].content}
-          </motion.span>
+          <h3 className="text-lg font-semibold leading-tight">
+            {activeStep.title}
+          </h3>
+          <p className="break-words text-sm font-light leading-relaxed">
+            {activeStep.content}
+          </p>
         </motion.div>
-      </AnimatePresence> */}
-      <div className=" w-full flex flex-col gap-2 relative h-fit ">
-        {/* <Navigation
-          selectedTopic={selectedTopic}
-          handleDecrease={() => handleDecrease()}
-          handleIncrease={() => handleIncrease()}
-          totalSteps={steps.steps.length}
-        /> */}
-        <div className=" w-full flex flex-col items-center overflow-hidden ">
-          <motion.div className="flex flex-nowrap gap-0 justify-stretch w-7/12 ">
+      </div>
+
+      <div className="hidden w-full min-w-0 flex-col gap-2 fade-horizontal md:flex">
+        <div className="w-full flex flex-col items-center overflow-hidden">
+          <motion.div className="flex flex-nowrap gap-0 justify-stretch md:w-7/12">
             {steps.steps.map((step, i) => (
               <Stack
                 key={i}
@@ -68,7 +83,7 @@ export const Steps = ({ steps }) => {
                 id={i}
                 selectedTopic={selectedTopic}
                 stepsLength={steps.steps.length}
-                makeActive={(id) => setSelectedTopic(id)}
+                makeActive={setSelectedTopic}
               />
             ))}
           </motion.div>

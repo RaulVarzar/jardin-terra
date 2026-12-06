@@ -5,7 +5,7 @@ const CardImage = ({ photo }) => {
   return (
     <motion.div
       layoutId={photo}
-      className="z-10 relative h-auto max-w-3xl w-2/3  rounded-2xl lg:rounded- overflow-hidden"
+      className="relative z-10 h-auto w-full max-w-none shrink-0 aspect-[5/4] overflow-hidden rounded-xl sm:aspect-video md:rounded-2xl xl:h-full xl:w-auto xl:aspect-[4/5] xl:self-center"
     >
       <Image
         src={`/images/${photo}.webp`}

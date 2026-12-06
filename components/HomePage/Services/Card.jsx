@@ -42,18 +42,18 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
   const imageX = useTransform(
     carouselX,
     parallaxInputRange,
-    parallaxMetrics ? [52, -52] : [0, 0],
+    parallaxMetrics ? ["12%", "-12%"] : [0, 0],
   );
 
   return (
     <motion.div
       ref={cardRef}
-      className="flex flex-col lg:flex-row relative bg-primary h-full  w-fit shadow-sm action-border  group z-50 lg:min-h-[600px] max-sm:max-w-[360px] lg:max-h-[640px] xl:max-h-[720px] 2xl:max-h-[800px] p-2 md:p-3  rounded-[14px] md:rounded-[20px] "
+      className="relative z-50 grid h-[78svh] w-[calc(100vw-2rem)] max-w-[360px] grid-cols-1 grid-rows-[5fr_7fr] rounded-[14px] bg-primary p-2 shadow-sm action-border group max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:grid-rows-[auto_auto] sm:h-[80svh] sm:w-[min(74vw,474px)] sm:max-w-none sm:grid-rows-[6fr_6fr] md:rounded-[20px] md:p-3 lg:aspect-[8/5] lg:h-auto lg:w-[min(80vw,1200px)] lg:grid-cols-2 lg:grid-rows-1"
     >
       <ExpandButton setSelectedId={onClick} />
 
-      <div className="-z-[10] touch-none h-full lg:w-[30vw]  w-full overflow-hidden shadow-md lg:aspect-4/5 aspect-square rounded-[10px]  md:rounded-[16px] ">
-        <Blur delay={0.7} duration={1.5} className="w-full h-full">
+      <div className="-z-[10] relative h-full w-auto max-w-full touch-none touch-pan-y aspect-[5/4] place-self-center overflow-hidden rounded-[10px] shadow-md max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:aspect-video sm:aspect-[5/4] md:rounded-[16px] lg:aspect-[4/5]">
+        <Blur delay={0.7} duration={1.5} className="w-full h-full ">
           <motion.div layoutId={photo} className="w-full h-full relative">
             <motion.div
               style={{ x: imageX, scale: 1.16 }}
@@ -72,7 +72,7 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
         </Blur>
       </div>
 
-      <div className="z-0 touch-pan-y w-fit max-w-md xl:max-w-lg 2xl:max-w-xl 3xl:max-w-3xl flex flex-col justify-start lg:justify-center gap-6 px-1 py-6 mx-auto overflow-auto lg:gap-8 sm:py-6 md:px-5 xl:px-8 ">
+      <div className="z-0 h-full min-w-0 w-full touch-pan-y flex flex-col justify-start lg:justify-end gap-6 px-1 py-6 mx-auto overflow-auto lg:gap-8 sm:py-6 md:px-5 xl:px-8 max-sm:h-auto max-sm:overflow-visible max-sm:pb-16">
         <div className="flex flex-col md:gap-1 xl:gap-2">
           <motion.h1 layoutId={title} className="p-0 pb-2 sm:pb-4  my-0">
             <SplitLinesAnimation
@@ -80,18 +80,20 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
               duration={1}
               stagger={0.1}
               once={false}
-              className="max-md:text-pretty big-shoulders tracking-wide md:text-balance uppercase  font-bold leading-none text-3xl md:text-5xl lg:text-6xl 2xl:text-7xl text-neutral-content"
+              className="max-md:text-pretty big-shoulders tracking-wide md:text-balance uppercase  font-bold leading-none text-3xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl text-neutral-content"
             />
           </motion.h1>
 
-          <SplitLinesAnimation
-            text={descriptions[0].content}
-            layoutId={descriptions[0].content}
-            duration={1}
-            delay={0.2}
-            stagger={0.1}
-            className="text-sm brightness-75 max-sm:line-clamp-6 font-light leading-tight md:leading-snug md:tracking-wider sm:text-base text-balance md:text-md xl:text-lg text-neutral-content"
-          />
+          <div className="max-sm:max-h-[7.5em] max-sm:overflow-hidden max-sm:text-sm max-sm:leading-tight">
+            <SplitLinesAnimation
+              text={descriptions[0].content}
+              layoutId={descriptions[0].content}
+              duration={1}
+              delay={0.2}
+              stagger={0.1}
+              className="text-sm brightness-75 font-light leading-tight md:leading-snug md:tracking-wider sm:text-base text-balance lg:text-base 2xl:text-md text-neutral-content"
+            />
+          </div>
         </div>
       </div>
     </motion.div>

@@ -1,13 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { STEPS } from "../../../utils/data";
 import useScreenWidth from "../../../utils/useScreenWidth";
 
 const StepsScrollCarousel = () => {
   const sectionRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const isMobile = useScreenWidth();
   const endHoldScreens = isMobile ? 0.05 : 0.95;
 
@@ -23,6 +29,18 @@ const StepsScrollCarousel = () => {
     [0, horizontalTravelProgress, 1],
     [0, 1, 1],
   );
+  const activeSegmentProgress = useTransform(carouselProgress, (progress) =>
+    progress >= 1 ? "100%" : `${((progress * STEPS.length) % 1) * 100}%`,
+  );
+  useMotionValueEvent(carouselProgress, "change", (progress) => {
+    const nextIndex = Math.min(
+      Math.floor(progress * STEPS.length),
+      STEPS.length - 1,
+    );
+    setActiveIndex((currentIndex) =>
+      currentIndex === nextIndex ? currentIndex : nextIndex,
+    );
+  });
   const x = useTransform(carouselProgress, [0, 1], ["0%", endX]);
   const scale = useTransform(
     scrollYProgress,
@@ -53,6 +71,36 @@ const StepsScrollCarousel = () => {
             ))}
           </motion.div>
         </motion.div>
+        <div
+          role="progressbar"
+          aria-label="Progresul etapelor"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={activeIndex + 1}
+          className="pointer-events-none absolute bottom-3 sm:bottom-6 left-1/2 z-20 flex w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 gap-1 sm:gap-2"
+        >
+          {STEPS.map((step, index) => {
+            const segmentProgress =
+              index < activeIndex
+                ? "100%"
+                : index === activeIndex
+                  ? activeSegmentProgress
+                  : "0%";
+
+            return (
+              <div
+                key={step.title}
+                aria-hidden="true"
+                className="h-1 flex-1 overflow-hidden rounded-sm bg-secondary-content"
+              >
+                <motion.span
+                  className="block h-full rounded-sm bg-neutral-content brightness-65"
+                  style={{ width: segmentProgress }}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -76,7 +124,7 @@ const StepSlide = ({ step, index, numberOfSteps, carouselProgress }) => {
         "--card-viewport-progress": viewportProgress,
       }}
     >
-      <div className="relative h-full max-h-[30dvh] min-h-0 w-full overflow-hidden rounded-2xl sm:aspect-[5/4] sm:h-auto sm:max-h-[38dvh] sm:max-w-[47.5dvh] sm:justify-self-center md:max-h-[70dvh] md:max-w-[80dvh] 2xl:aspect-square 2xl:max-h-[80dvh] 2xl:max-w-[80dvh]">
+      <div className="relative h-full max-h-[30dvh] min-h-0 w-full overflow-hidden rounded-2xl sm:aspect-[5/4] sm:h-auto sm:max-h-[38dvh] sm:max-w-[47.5dvh] sm:justify-self-center md:max-h-[70dvh] md:max-w-[80dvh] md:aspect-4/5 2xl:max-h-[80dvh] 2xl:max-w-[80dvh]">
         <motion.div
           style={{ x: imageX, scale: 1.18 }}
           className="absolute inset-0"

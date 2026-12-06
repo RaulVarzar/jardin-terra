@@ -58,7 +58,7 @@ export const HowItWorksHeader = () => {
         // style={{ opacity, y }}
         ref={elementRef}
         className={
-          "flex gap-3 lg:gap-12 2xl:gap-24 relative top-[0vh] z-1 mx-auto inset-x-0 2xl:min-w-[1200px] px-4 md:px-12 xl:px-36 2xl:px-48 3xl:px-60 max-w-[2560px] flex-col md:flex-row w-full justify-center items-center pt-[20vh] lg:pt-[30vh] mb-12 xl:mb-16 " +
+          "flex gap-3 lg:gap-12 xl:gap-16 3xl:gap-10 sm:px-12  relative top-[0vh] z-1 mx-auto inset-x-0 2xl:min-w-[1200px] px-4 md:px-20 xl:px-36 2xl:px-48 3xl:px-48 max-w-[2560px] flex-col md:flex-row w-full justify-center items-center pt-[20vh] lg:pt-[30vh] mb-12 xl:mb-16 " +
           (isMobile ? " " : " ")
         }
       >
@@ -76,7 +76,7 @@ export const HowItWorksHeader = () => {
 const HowItWorksTitle = () => {
   return (
     <TextReveal duration={0.9} threshold={10}>
-      <motion.h3 className="text-6xl font-black text-left md:text-left big-shoulders text-neutral-content leading-none uppercase sm:text-6xl md:text-7xl xl:text-8xl  2xl:text-[5.6vw]">
+      <motion.h3 className="text-7xl font-black text-left md:text-left big-shoulders text-neutral-content leading-none uppercase md:text-8xl xl:text-8xl  2xl:text-[5.6vw]">
         Modul de lucru
       </motion.h3>
     </TextReveal>
@@ -87,7 +87,7 @@ export default HowItWorksHeader;
 
 const HowItWorksIntro = () => {
   return (
-    <motion.span className="  w-full flex flex-row flex-wrap  justify-end  px-6 max-w-[800px] ">
+    <motion.span className="  w-full flex flex-row flex-wrap  justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[720px] ">
       <SplitLinesAnimation
         initialDelay={0.1}
         duration={1}
@@ -99,7 +99,7 @@ const HowItWorksIntro = () => {
         proiectarea grădinii. Suntem consultanții peisagiști pe care te poți
         baza pentru a avea propriul tău colț de natură, în armonie cu nevoile
         tale personale sau profesionale."
-        className="text-center xl:text-md 2xl:text-lg 3xl:text-xl  text-base-content font-light leading-tight tracking-tight  text-base"
+        className="text-center xl:text-md 2xl:text-lg 3xl:text-2xl  text-base-content font-light leading-tight tracking-tight  text-base"
       />
     </motion.span>
   );

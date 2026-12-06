@@ -20,10 +20,7 @@ import ProgressBar from "./ProgressBar";
  */
 function SharedLayoutPreview({ id, layoutId, onOpen, children }) {
   return (
-    <motion.div
-      layoutId={layoutId}
-      className=" flex-shrink-0" // widened card to make track longer
-    >
+    <motion.div layoutId={layoutId} className="flex-shrink-0 max-sm:w-full">
       {typeof children === "function"
         ? children({ open: () => onOpen(id) })
         : children}
@@ -40,13 +37,24 @@ function SharedLayoutPreview({ id, layoutId, onOpen, children }) {
  */
 export default function CarouselSharedOverlay() {
   const [activeId, setActiveId] = useState(null);
+  const [isPhone, setIsPhone] = useState(true);
   const containerRef = useRef(null); // visible viewport for carousel
   const trackRef = useRef(null); // draggable track
   const [constraints, setConstraints] = useState({ left: 0, right: 0 });
+  const x = useMotionValue(0); // for tracking the progress of the draggable carousel
 
   // compute drag constraints dynamically so the carousel is usable on any screen
   useEffect(() => {
     function update() {
+      const phoneLayout = window.innerWidth < 640;
+      setIsPhone(phoneLayout);
+
+      if (phoneLayout) {
+        x.set(0);
+        setConstraints({ left: 0, right: 0 });
+        return;
+      }
+
       const container = containerRef.current;
       const track = trackRef.current;
       if (!container || !track) return;
@@ -56,7 +64,7 @@ export default function CarouselSharedOverlay() {
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
-  }, []);
+  }, [x]);
 
   // close on Escape
   useEffect(() => {
@@ -67,20 +75,21 @@ export default function CarouselSharedOverlay() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const x = useMotionValue(0); // for tracking the progress of the draggable carousel
-
   return (
     <LayoutGroup>
       <div className="relative ">
         {/* DRAGGABLE CAROUSEL (preview cards live here) */}
         <motion.div
           ref={containerRef}
-          className="overflow-hidden pl-2 sm:pl-4 lg:pl-10 xl:pl-16 2xl:pl-24 w-full 400 fade-horizontal"
+          style={
+            isPhone ? { maskImage: "none", WebkitMaskImage: "none" } : undefined
+          }
+          className="w-full overflow-hidden pl-2 sm:pl-4 lg:pl-10 xl:pl-16 2xl:pl-24 fade-horizontal max-sm:overflow-visible max-sm:px-4"
         >
           <motion.div
             ref={trackRef}
-            className="flex gap-3  sm:gap-4 md:gap-5 xl:gap-8  cursor-grab  active:cursor-grabbing w-full flex-row"
-            drag="x"
+            className="flex w-full flex-row gap-3 cursor-grab active:cursor-grabbing sm:gap-4 md:gap-5 xl:gap-8 max-sm:flex-col max-sm:gap-4 max-sm:cursor-default max-sm:active:cursor-default"
+            drag={isPhone ? false : "x"}
             style={{ x }}
             dragConstraints={constraints}
             dragTransition={{ bounceDamping: 60, bounceStiffness: 300 }}
@@ -110,7 +119,7 @@ export default function CarouselSharedOverlay() {
           {activeId && (
             <motion.div
               key="overlay"
-              className="fixed inset-0 z-[99999] flex items-center justify-center"
+              className="fixed inset-0 z-[99999] flex items-center justify-center max-2xl:items-start max-2xl:pt-8 max-md:pt-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

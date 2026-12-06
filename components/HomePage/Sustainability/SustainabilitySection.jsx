@@ -33,7 +33,7 @@ const Sustainability = () => {
 
   const topRowY = useTransform(titleProgress, [0.4, 0.7], ["110%", "0%"]);
   const bottomRowY = useTransform(titleProgress, [0.3, 0.7], ["110%", "0%"]);
-  const descriptionY = useTransform(sectionEnter, [0, 1], ["32vh", "0vh"]);
+  const descriptionY = useTransform(sectionEnter, [0, 1], ["18vh", "0vh"]);
   const photoY = useTransform(sectionEnter, [0, 1], ["40vh", "0vh"]);
   const photoYY = useTransform(sectionEnter, [0, 1], ["39vh", "-5vh"]);
 
@@ -85,7 +85,7 @@ const MainContent = ({
         // style={{ y: titleY, opacity: titleOpacity }}
         className="max-md:pt-12 md:top-[10vh] 2xl:top-[15vh] w-full  gap-y-4 items-between justify-start z-10 flex flex-col  "
       >
-        <div className="flex flex-col px-3 sm:px-8 lg:flex-row gap-y-4 justify-start max-w-[2200px] mx-auto w-full items-start text-center lg:text-left">
+        <div className="flex flex-col-reverse px-3 sm:px-8 lg:flex-row gap-y-4 justify-start max-w-[2200px] mx-auto w-full items-start text-center lg:text-left">
           <Description descriptionY={descriptionY} />
           <Header topRowY={topRowY} bottomRowY={bottomRowY} />
         </div>

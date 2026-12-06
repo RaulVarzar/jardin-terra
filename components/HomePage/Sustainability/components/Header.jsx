@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const Header = ({ topRowY, bottomRowY }) => (
-  <div className="flex flex-col justify-end text-right">
+  <div className="flex flex-col justify-end text-right ">
     <div className="overflow-hidden">
       <motion.h2
         style={{ y: topRowY }}

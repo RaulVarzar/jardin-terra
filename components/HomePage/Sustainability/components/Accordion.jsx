@@ -64,7 +64,7 @@ const Accordion = () => {
       (prev) =>
         prev.includes(index)
           ? prev.filter((i) => i !== index) // collapse if already open
-          : [...prev, index] // expand if closed
+          : [...prev, index], // expand if closed
     );
   };
 
@@ -127,16 +127,19 @@ const AccordionItem = ({ item, isActive, onClick }) => {
       variants={itemVariants}
       className=" relative font-medium leading-snug tracking-wide group text-neutral-content"
     >
-      <div
-        className={`flex flex-col cursor-pointer items-center transition-colors duration-300 relative w-full border-t border-neutral-content border-opacity-20 overflow-hidden ${
-          isActive ? "bg-base-content/10" : ""
-        }`}
-      >
+      <div className="relative flex w-full flex-col items-center cursor-pointer border-t border-neutral-content border-opacity-20 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 z-0 origin-bottom bg-base-content/20 transition-transform duration-500 ease-in-out ${
+            isActive ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
+          }`}
+        />
         <Title isActive={isActive} title={item.title} />
         <AnimatePresence>
           {isActive && (
             <motion.div
               key="content"
+              className="relative z-10"
               initial={{ height: 0 }}
               animate={isActive ? { height: "auto" } : { height: 0 }}
               exit={{ height: 0, opacity: 0 }}
@@ -179,7 +182,7 @@ export const Title = ({ isActive, title }) => {
 
 export const Content = ({ text }) => {
   return (
-    <div className="pt-2 pb-8 md:pb-10 xl:pb-12 px-4 md:pt-5 xl:pt-6 text-balance sm:px-8 md:px-12 opacity-80 leading-snug text-md md:text-lg lg:text-xl 2xl:text-2xl">
+    <div className="pt-2 pb-8 md:pb-10 xl:pb-12 font-normal opacity-85 px-4 md:pt-5 xl:pt-6 text-balance sm:px-8 md:px-12  leading-snug text-md md:text-lg lg:text-xl 2xl:text-2xl">
       <SplitLinesAnimation text={text} duration={0.7} stagger={0.1} />
     </div>
   );

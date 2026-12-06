@@ -15,7 +15,7 @@ const ExpandedCard = ({ item, onClick }) => {
   }, []);
 
   return (
-    <motion.div className="relative group z-[9999999999] flex flex-col lg:flex-row max-h-[95vh] lg:max-w-[95vw] min-h-[75vh] md:p-6 2xl:p-8 h-full p-4 max-w-screen-xl rounded-2xl bg-secondary  ">
+    <motion.div className="relative group z-[9999999999] flex h-[90dvh] max-h-[95dvh] min-h-[75dvh] min-w-0 max-lg:w-[calc(100vw-2rem)] max-lg:max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-secondary p-2.5 md:p-4 2xl:p-8 max-w-5xl lg:w-[min(95vw,115vh)] xl:w-[95vw] xl:max-w-[90vw] 3xl:max-w-[1800px] xl:flex-row max-md:w-[calc(100vw-1rem)] max-md:max-w-[calc(100vw-1rem)] max-2xl:h-[85dvh] max-2xl:max-h-[85dvh] max-2xl:min-h-[85dvh] max-md:h-[min(90dvh,calc(100dvh-91px))] max-md:max-h-[min(90dvh,calc(100dvh-91px))] max-md:min-h-[min(90dvh,calc(100dvh-91px))] max-2xl:overflow-visible">
       <CloseButton closeCard={onClick} />
 
       <CardImage photo={item.photo} />

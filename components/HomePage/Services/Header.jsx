@@ -42,7 +42,7 @@ const Header = () => {
           <div className="overflow-hidden ">
             <motion.h3
               style={{ y: titleY }}
-              className="font-black leading-none tracking-wide text-left text-[9vw] max-w-[80vw] big-shoulders text-neutral-content"
+              className="font-black leading-none tracking-wide text-left text-[12vw] md:text-[9vw] max-w-[80vw] big-shoulders text-neutral-content"
             >
               SERVICIILE NOASTRE
             </motion.h3>

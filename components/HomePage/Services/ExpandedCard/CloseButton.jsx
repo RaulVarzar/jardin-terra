@@ -5,7 +5,7 @@ const CloseButton = ({ closeCard }) => {
   return (
     <motion.span
       onClick={closeCard}
-      className="text-3xl rotate-45 md:text-3xl z-50 cursor-pointer absolute top-4 lg:text-4xl right-4 p-3  md:p-4  transition-colors duration-200 text-base-content  hover:text-error hover:brightness-125 hover:scale-95"
+      className=" z-50 cursor-pointer rotate-45 absolute top-4 right-4 p-2 text-2xl transition-colors duration-200 text-red-500 hover:text-error hover:brightness-125 hover:scale-95 2xl:p-4 2xl:text-4xl max-2xl:top-full max-2xl:left-1/2 max-2xl:right-auto max-2xl:mt-4 max-2xl:-translate-x-1/2"
     >
       <BsChevronContract />
     </motion.span>
