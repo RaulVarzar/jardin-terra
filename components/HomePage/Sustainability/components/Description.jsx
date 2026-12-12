@@ -49,7 +49,7 @@ const Description = ({ descriptionY }) => {
           ))} */}
 
           <WordOpacityAnimation
-            className="text-base sm:text-md max-w-3xl max-md:pl-4 md:text-lg 2xl:text-2xl text-pretty text-center md:text-right leading-tight sm:leading-snug md:tracking-wide text-neutral-content opacity-80 font-light"
+            className="text-base sm:text-md max-w-3xl max-md:pl-4 md:text-lg 2xl:text-2xl text-pretty  border text-right leading-tight sm:leading-snug md:tracking-wide text-neutral-content opacity-80 font-light"
             text="Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea    impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate."
           />
         </div>

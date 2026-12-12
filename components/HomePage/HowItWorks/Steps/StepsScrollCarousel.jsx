@@ -67,6 +67,7 @@ const StepsScrollCarousel = () => {
                 index={index}
                 numberOfSteps={STEPS.length}
                 carouselProgress={carouselProgress}
+                isMobile={isMobile}
               />
             ))}
           </motion.div>
@@ -106,7 +107,13 @@ const StepsScrollCarousel = () => {
   );
 };
 
-const StepSlide = ({ step, index, numberOfSteps, carouselProgress }) => {
+const StepSlide = ({
+  step,
+  index,
+  numberOfSteps,
+  carouselProgress,
+  isMobile,
+}) => {
   const transitionCount = Math.max(numberOfSteps - 1, 1);
   const viewportProgress = useTransform(
     carouselProgress,
@@ -118,15 +125,15 @@ const StepSlide = ({ step, index, numberOfSteps, carouselProgress }) => {
   return (
     <motion.article
       aria-label={`Etapa ${String(index + 1).padStart(2, "0")} din ${String(numberOfSteps).padStart(2, "0")}: ${step.title}`}
-      className="grid h-full min-h-0 shrink-0 grid-rows-[minmax(0,0.8fr)_minmax(0,1fr)] items-center gap-4 px-4 py-[5dvh] md:grid-cols-[1.2fr_0.8fr] md:grid-rows-1 md:gap-6 md:px-12 xl:gap-8 xl:px-36 2xl:px-48 3xl:px-60"
+      className="grid h-full min-h-0 shrink-0 content-start grid-rows-[auto_auto] items-start gap-4  px-4 pt-6 lg:py-[5dvh] md:grid-cols-[1.2fr_0.8fr] md:grid-rows-1 md:content-normal md:items-center md:gap-6 md:px-12 md:pt-0 xl:gap-8 xl:px-36 2xl:px-48 3xl:px-60"
       style={{
         flex: `0 0 ${100 / numberOfSteps}%`,
         "--card-viewport-progress": viewportProgress,
       }}
     >
-      <div className="relative h-full max-h-[30dvh] min-h-0 w-full overflow-hidden rounded-2xl sm:aspect-[5/4] sm:h-auto sm:max-h-[38dvh] sm:max-w-[47.5dvh] sm:justify-self-center md:max-h-[70dvh] md:max-w-[80dvh] md:aspect-4/5 2xl:max-h-[80dvh] 2xl:max-w-[80dvh]">
+      <div className="relative h-[30dvh] max-h-[30dvh] min-h-0 w-full overflow-hidden rounded-2xl sm:aspect-[5/4] sm:h-auto sm:max-h-[38dvh] sm:max-w-[47.5dvh] sm:justify-self-center md:max-h-[70dvh] md:max-w-[80dvh] md:aspect-4/5 2xl:max-h-[80dvh] 2xl:max-w-[80dvh]">
         <motion.div
-          style={{ x: imageX, scale: 1.18 }}
+          style={!isMobile ? { x: imageX, scale: 1.18 } : undefined}
           className="absolute inset-0 will-change-transform"
         >
           <Image
@@ -139,12 +146,12 @@ const StepSlide = ({ step, index, numberOfSteps, carouselProgress }) => {
         </motion.div>
       </div>
 
-      <div className="flex min-h-0 h-full flex-col justify-center pb-4 md:max-h-[70dvh] md:justify-start md:pb-0 md:pt-8">
-        <p className="mb-2 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-neutral-content/55 sm:text-xs">
+      <div className="flex min-h-0 h-auto flex-col justify-start pb-4 md:h-full md:max-h-[70dvh] md:justify-start md:pb-0 md:pt-8">
+        <p className="mb-0 text-[0.65rem] font-medium uppercase tracking-[0.16em] text-neutral-content/55 sm:text-xs">
           Etapa {String(index + 1).padStart(2, "0")} /{" "}
           {String(numberOfSteps).padStart(2, "0")}
         </p>
-        <h2 className="mb-3 text-3xl font-black uppercase leading-tight tracking-wider text-neutral-content big-shoulders sm:text-4xl md:mb-4 md:text-6xl lg:text-7xl 2xl:text-8xl">
+        <h2 className="mb-2 text-3xl font-black uppercase leading-tight tracking-wide text-neutral-content big-shoulders sm:text-4xl md:mb-4 md:text-6xl lg:text-7xl 2xl:text-8xl">
           {step.title}
         </h2>
         <div className="space-y-2 text-xs font-light leading-snug tracking-wide text-neutral-content/75 sm:space-y-3 sm:text-sm md:space-y-4 md:text-base 2xl:text-xl">

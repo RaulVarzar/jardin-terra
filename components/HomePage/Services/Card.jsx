@@ -78,18 +78,18 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
               duration={1}
               stagger={0.1}
               once={false}
-              className="max-md:text-pretty big-shoulders tracking-wide md:text-balance uppercase  font-bold leading-none text-3xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl text-neutral-content"
+              className="max-md:text-pretty big-shoulders tracking-wide md:text-balance uppercase  font-black leading-none text-3xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl text-neutral-content"
             />
           </motion.h1>
 
-          <div className="max-sm:max-h-[7.5em] max-sm:overflow-hidden max-sm:text-sm max-sm:leading-tight">
+          <div className="max-sm:max-h-[6em] max-sm:overflow-hidden max-sm:text-sm max-sm:leading-tight fade-bottom">
             <SplitLinesAnimation
               text={descriptions[0].content}
               layoutId={descriptions[0].content}
               duration={1}
               delay={0.2}
               stagger={0.1}
-              className="text-sm brightness-75 font-light leading-tight md:leading-snug md:tracking-wider sm:text-base text-balance lg:text-base 2xl:text-md text-neutral-content"
+              className="text-[0.9rem] brightness-75 font-light leading-tight md:leading-snug md:tracking-wider sm:text-base text-balance lg:text-base 2xl:text-md text-neutral-content"
             />
           </div>
         </div>

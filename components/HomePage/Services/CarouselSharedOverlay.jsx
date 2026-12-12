@@ -82,7 +82,7 @@ export default function CarouselSharedOverlay() {
           style={
             isPhone ? { maskImage: "none", WebkitMaskImage: "none" } : undefined
           }
-          className="w-full overflow-hidden pl-2 sm:pl-4 lg:pl-10 xl:pl-16 2xl:pl-24 fade-horizontal max-sm:overflow-visible max-sm:px-4"
+          className="w-full overflow-hidden pl-2 sm:pl-4 lg:pl-10 xl:pl-16 2xl:pl-24 fade-horizontal max-sm:overflow-visible max-sm:px-2"
         >
           <motion.div
             ref={trackRef}

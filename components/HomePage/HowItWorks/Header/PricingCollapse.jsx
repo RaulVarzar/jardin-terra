@@ -113,7 +113,7 @@ const AccordionItem = ({ i, item, active, setActive }) => {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="overflow-hidden w-11/12 leading-snug pl-2 md:pl-5"
+            className="overflow-hidden px-1 w-full md:pl-4 md:pr-4 leading-snug "
             variants={textVariants}
           >
             <motion.p className="text-sm tracking-wide pt-2 max-md:leading-tight opacity-70 sm:text-base font-light md:text-lg  text-neutral-content">

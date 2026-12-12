@@ -276,3 +276,8 @@ body::-webkit-scrollbar {
     )
     100% 50% / 100% 100% repeat-x;
 }
+
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}

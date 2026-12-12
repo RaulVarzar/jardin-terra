@@ -87,7 +87,7 @@ export default HowItWorksHeader;
 
 const HowItWorksIntro = () => {
   return (
-    <motion.span className="  w-full flex flex-row flex-wrap  justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[720px] ">
+    <motion.span className="  w-full flex flex-row flex-wrap  justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[820px] ">
       <SplitLinesAnimation
         initialDelay={0.1}
         duration={1}
