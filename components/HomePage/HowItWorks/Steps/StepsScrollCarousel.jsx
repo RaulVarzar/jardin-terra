@@ -127,7 +127,7 @@ const StepSlide = ({ step, index, numberOfSteps, carouselProgress }) => {
       <div className="relative h-full max-h-[30dvh] min-h-0 w-full overflow-hidden rounded-2xl sm:aspect-[5/4] sm:h-auto sm:max-h-[38dvh] sm:max-w-[47.5dvh] sm:justify-self-center md:max-h-[70dvh] md:max-w-[80dvh] md:aspect-4/5 2xl:max-h-[80dvh] 2xl:max-w-[80dvh]">
         <motion.div
           style={{ x: imageX, scale: 1.18 }}
-          className="absolute inset-0"
+          className="absolute inset-0 will-change-transform"
         >
           <Image
             src={`/images/how-it-works/${step.image}`}

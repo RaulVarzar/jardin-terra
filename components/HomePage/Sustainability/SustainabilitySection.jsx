@@ -52,7 +52,7 @@ const Sustainability = () => {
         </motion.h1> */}
         <motion.div
           id="sustenabilitate"
-          style={{ clipPath: topEdgeClip }}
+          style={!isMobile ? { clipPath: topEdgeClip } : undefined}
           className={
             "flex flex-col px-3 sm:px-6 md:px-12 lg:px-16 relative justify-center bg-secondary z-10 shadow-lg rounded-b-3xl pb-[15vh] gap-8 md:gap-12 xl:gap-16 2xl:gap-24  " +
             (isMobile ? " mt-36" : " ")

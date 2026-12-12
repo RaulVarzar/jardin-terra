@@ -28,20 +28,22 @@ const Header = () => {
 
   const exitOpacity = useTransform(exitProgress, [0, 1], [1, 0]);
   const exitY = useTransform(totalProgress, [0, 1], ["30vh", "-5vh"]);
-  const titleY = useTransform(titleProgress, [0.3, 0.8], ["110%", "0%"]);
-  const dividerScaleX = useTransform(titleProgress, [0.35, 1], [0, 1]);
+  const titleY = useTransform(titleProgress, [0.5, 0.8], ["110%", "0%"]);
+  const dividerScaleX = useTransform(titleProgress, [0.5, 1], [0, 1]);
   const contentOpacity = useTransform(titleProgress, [0.5, 0.9], [0, 1]);
+  const titleOpacity = useTransform(titleProgress, [0.4, 0.7], [0, 1]);
+  const dividerOpacity = useTransform(titleProgress, [0.5, 0.8], [0, 1]);
 
   return (
     <motion.div ref={sectionRef} className="relative">
       <motion.div className="relative ">
         <motion.div
-          style={{ opacity: exitOpacity, y: exitY }}
+          // style={{ opacity: exitOpacity, y: exitY }}
           className=" pt-[5vh] min-h-screen -mt-[90vh] px-2 sm:px-4 lg:px-10 xl:px-16 2xl:px-24 will-change-transform sticky top-0 flex flex-col items-start justify-center gap-4 lg:gap-6 2xl:gap-8 mx-auto -z-0 w-screen "
         >
           <div className="overflow-hidden ">
             <motion.h3
-              style={{ y: titleY }}
+              style={{ y: titleY, opacity: titleOpacity }}
               className="font-black leading-none tracking-wide text-left text-[12vw] md:text-[9vw] max-w-[80vw] big-shoulders text-neutral-content"
             >
               SERVICIILE NOASTRE
@@ -49,7 +51,7 @@ const Header = () => {
           </div>
           <motion.div className="flex w-full flex-col items-start gap-4 lg:gap-6 2xl:gap-8">
             <motion.div
-              style={{ scaleX: dividerScaleX }}
+              style={{ scaleX: dividerScaleX, opacity: dividerOpacity }}
               className="h-[1px] w-full origin-left bg-neutral-content/20"
             />
 
