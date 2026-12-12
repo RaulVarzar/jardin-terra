@@ -31,7 +31,7 @@ export const Steps = ({ steps }) => {
       variants={cardVariants}
       initial="hidden"
       animate="visible"
-      className="mt-10 flex w-full min-w-0 flex-col items-center justify-center gap-2 max-md:mt-0"
+      className="mt-10 flex w-full min-w-0 flex-col items-center justify-center gap-2 max-md:mt-0  border-t border-base-content/50 "
     >
       <div className="w-full min-w-0 md:hidden mt-8">
         <div className="mb-3 flex items-center justify-start gap-3">

@@ -31,7 +31,7 @@ const PricingCollapse = () => {
   }
 
   return (
-    <motion.div className="mx-auto w-full gap-1 flex flex-col md:w-9/12 ">
+    <motion.div className="mx-auto w-full gap-1 px-1 flex flex-col md:w-9/12 ">
       {PRICING.map((item, i) => (
         <AccordionItem
           key={item.title}

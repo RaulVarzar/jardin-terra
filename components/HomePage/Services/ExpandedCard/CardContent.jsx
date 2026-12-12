@@ -55,7 +55,7 @@ const CardContent = ({ item }) => {
         >
           {descriptions[0].content}
         </motion.h3>
-        <div className="flex flex-col gap-12 pt-1 pb-4 max-md:gap-0 max-md:pt-0 max-md:pb-0">
+        <div className="flex flex-col gap-12 pt-1 pb-4  max-md:pt-0 max-md:pb-0">
           <div className="flex flex-col gap-1 md:gap-2 ">
             {filtered.map((description, i) => (
               <motion.div

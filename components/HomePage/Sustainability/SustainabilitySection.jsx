@@ -31,8 +31,8 @@ const Sustainability = () => {
     offset: ["start 0.9", "start 0"],
   });
 
-  const topRowY = useTransform(titleProgress, [0.4, 0.7], ["110%", "0%"]);
-  const bottomRowY = useTransform(titleProgress, [0.3, 0.7], ["110%", "0%"]);
+  const topRowY = useTransform(titleProgress, [0.55, 0.8], ["110%", "0%"]);
+  const bottomRowY = useTransform(titleProgress, [0.45, 0.8], ["110%", "0%"]);
   const descriptionY = useTransform(sectionEnter, [0, 1], ["18vh", "0vh"]);
   const photoY = useTransform(sectionEnter, [0, 1], ["40vh", "0vh"]);
   const photoYY = useTransform(sectionEnter, [0, 1], ["39vh", "-5vh"]);

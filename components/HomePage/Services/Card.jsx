@@ -48,11 +48,9 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
   return (
     <motion.div
       ref={cardRef}
-      className="relative z-50 grid h-[78svh] w-[calc(100vw-2rem)] max-w-[360px] grid-cols-1 grid-rows-[5fr_7fr] rounded-[14px] bg-primary p-2 shadow-sm action-border group max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:grid-rows-[auto_auto] sm:h-[80svh] sm:w-[min(74vw,474px)] sm:max-w-none sm:grid-rows-[6fr_6fr] md:rounded-[20px] md:p-3 lg:aspect-[8/5] lg:h-auto lg:w-[min(80vw,1200px)] lg:grid-cols-2 lg:grid-rows-1"
+      className="relative z-50 grid h-[78svh] w-[calc(100vw-2rem)] max-w-[360px] grid-cols-1 grid-rows-[5fr_7fr] rounded-[8px] bg-primary p-2 shadow-sm action-border group max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:grid-rows-[auto_auto] sm:h-[80svh] sm:w-[min(74vw,474px)] sm:max-w-none sm:grid-rows-[6fr_6fr] md:rounded-[20px] md:p-3 lg:aspect-[8/5] lg:h-auto lg:w-[min(80vw,1200px)] lg:grid-cols-2 lg:grid-rows-1"
     >
-      <ExpandButton setSelectedId={onClick} />
-
-      <div className="-z-[10] relative h-full w-auto max-w-full touch-none touch-pan-y aspect-[5/4] place-self-center overflow-hidden rounded-[10px] shadow-md max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:aspect-video sm:aspect-[5/4] md:rounded-[16px] lg:aspect-[4/5]">
+      <div className="-z-[10] relative h-full w-auto max-w-full touch-none touch-pan-y aspect-[5/4] place-self-center overflow-hidden rounded-[6px] shadow-md max-sm:h-auto max-sm:w-full max-sm:max-w-none max-sm:aspect-video sm:aspect-[5/4] md:rounded-[16px] lg:aspect-[4/5]">
         <Blur delay={0.7} duration={1.5} className="w-full h-full ">
           <motion.div layoutId={photo} className="w-full h-full relative">
             <motion.div
@@ -72,7 +70,7 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
         </Blur>
       </div>
 
-      <div className="z-0 h-full min-w-0 w-full touch-pan-y flex flex-col justify-start lg:justify-end gap-6 px-1 py-6 mx-auto overflow-auto lg:gap-8 sm:py-6 md:px-5 xl:px-8 max-sm:h-auto max-sm:overflow-visible max-sm:pb-16">
+      <div className="z-0 h-full  min-w-0 w-full touch-pan-y flex flex-col justify-start lg:justify-end gap-6 px-1 py-4 mx-auto overflow-auto lg:gap-8 sm:py-6 md:px-5 xl:px-8 max-sm:h-auto max-sm:overflow-visible max-sm:pb-10">
         <div className="flex flex-col md:gap-1 xl:gap-2">
           <motion.h1 layoutId={title} className="p-0 pb-2 sm:pb-4  my-0">
             <SplitLinesAnimation
@@ -96,6 +94,8 @@ const Card = ({ item, onClick, carouselX, carouselViewport }) => {
           </div>
         </div>
       </div>
+
+      <ExpandButton setSelectedId={onClick} />
     </motion.div>
   );
 };
@@ -106,7 +106,7 @@ export const ExpandButton = ({ setSelectedId }) => {
   return (
     <motion.span
       onClick={setSelectedId}
-      className="text-xl xl:text-2xl 3xl:text-3xl z-50  absolute max-lg:bottom-2  rounded-full right-6 lg:top-4 xl:top-4 xl:right-5  transition duration-300   text-base-content hover:brightness-150 2xl:scale-110"
+      className="text-lg xl:text-2xl 3xl:text-3xl z-50  absolute max-lg:bottom-0  rounded-full right-1 lg:top-4 xl:top-4 xl:right-5  transition duration-300   text-base-content hover:brightness-150 2xl:scale-110"
     >
       <MagneticButton magnify={1.05} amount={[6, 6]}>
         <span className="w-full h-full hover:bg-secondary z-50 flex items-center justify-center p-4 md:p-4  rounded-full">

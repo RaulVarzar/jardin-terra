@@ -3,7 +3,7 @@ import StepsScrollCarousel from "./Steps/StepsScrollCarousel";
 
 const HowItWorksSection = () => {
   return (
-    <section id="mod-de-lucru" className="relative pt-[10vh]">
+    <section id="mod-de-lucru" className="relative pt-[8vh]">
       <HowItWorksHeader />
       <StepsScrollCarousel />
     </section>

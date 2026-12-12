@@ -16,7 +16,7 @@ const ModalContent = () => {
   }, []);
 
   return (
-    <motion.div className="relative flex h-fit flex-col justify-center items-center max-w-5xl gap-2 md:gap-8 px-8 py-10 md:py-16  md:px-6 bg-primary rounded-2xl sm:rounded-3xl border border-opacity-10 border-neutral-content ">
+    <motion.div className="relative flex h-fit flex-col justify-center items-center max-w-5xl gap-2 md:gap-8 px-2 py-10 md:py-16  md:px-6 bg-primary rounded-2xl sm:rounded-3xl border border-opacity-10 border-neutral-content ">
       <div className="flex flex-col items-center md:flex-row gap-x-6 gap-y-2 lg:gap-8 w-full md:w-9/12">
         <motion.span
           initial={{ opacity: 0, scale: 0.3, y: 10, filter: "blur(5px)" }}

@@ -3,9 +3,7 @@ import {
   motion,
   AnimatePresence,
   LayoutGroup,
-  useTransform,
   useMotionValue,
-  useVelocity,
 } from "framer-motion";
 import { SERVICES } from "../../utils/data";
 import Card from "./Card";
@@ -88,7 +86,7 @@ export default function CarouselSharedOverlay() {
         >
           <motion.div
             ref={trackRef}
-            className="flex w-full flex-row gap-3 cursor-grab active:cursor-grabbing sm:gap-4 md:gap-5 xl:gap-8 max-sm:flex-col max-sm:gap-4 max-sm:cursor-default max-sm:active:cursor-default"
+            className="flex w-full flex-row gap-2 cursor-grab active:cursor-grabbing sm:gap-4 md:gap-5 xl:gap-8 max-sm:flex-col max-sm:cursor-default max-sm:active:cursor-default"
             drag={isPhone ? false : "x"}
             style={{ x }}
             dragConstraints={constraints}

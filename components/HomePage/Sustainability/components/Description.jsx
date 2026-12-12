@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { GoChevronLeft, GoChevronRight } from "react-icons/go";
 import SplitLinesAnimation from "../../../utils/SplitLinesAnimation";
+import WordOpacityAnimation from "../../../utils/WordOpacityAnimation";
 
 const DESCRIPTIONS = [
   "Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate.",
@@ -26,7 +27,7 @@ const Description = ({ descriptionY }) => {
     >
       <div className="w-full max-w-3xl xl:max-w-2xl 3xl:max-w-3xl">
         <div className="grid w-full">
-          {DESCRIPTIONS.map((description, index) => (
+          {/* {DESCRIPTIONS.map((description, index) => (
             <div
               key={description}
               aria-hidden={activeDescription !== index}
@@ -45,9 +46,14 @@ const Description = ({ descriptionY }) => {
                 />
               </div>
             </div>
-          ))}
+          ))} */}
+
+          <WordOpacityAnimation
+            className="text-base sm:text-md max-w-3xl max-md:pl-4 md:text-lg 2xl:text-2xl text-pretty text-center md:text-right leading-tight sm:leading-snug md:tracking-wide text-neutral-content opacity-80 font-light"
+            text="Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea    impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate."
+          />
         </div>
-        <div className="mt-3 flex justify-center gap-3 md:justify-start">
+        {/* <div className="mt-3 flex justify-center gap-3 md:justify-start">
           <button
             type="button"
             aria-label="Previous sustainability description"
@@ -64,7 +70,7 @@ const Description = ({ descriptionY }) => {
           >
             <GoChevronRight aria-hidden="true" />
           </button>
-        </div>
+        </div> */}
       </div>
     </motion.div>
   );
