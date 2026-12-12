@@ -85,7 +85,7 @@ const MainContent = ({
         // style={{ y: titleY, opacity: titleOpacity }}
         className="max-md:pt-12 md:top-[10vh] 2xl:top-[15vh] w-full  gap-y-4 items-between justify-start z-10 flex flex-col  "
       >
-        <div className="flex flex-col-reverse px-3 sm:px-8 lg:flex-row gap-y-4 justify-start max-w-[2200px] mx-auto w-full items-start text-center lg:text-left">
+        <div className="flex flex-col-reverse px-1.5 sm:px-8 lg:flex-row gap-y-4 justify-start max-w-[2200px] mx-auto w-full items-start text-center lg:text-left">
           <Description descriptionY={descriptionY} />
           <Header topRowY={topRowY} bottomRowY={bottomRowY} />
         </div>

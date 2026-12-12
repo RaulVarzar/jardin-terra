@@ -28,8 +28,7 @@ const ACCORDION_ITEMS = [
       "Controlul dăunătorilor prin metode ecologice, precum atragerea de insecte benefice, poate reduce necesitatea utilizării de pesticide.",
   },
   {
-    title:
-      "Creșterea și cultivarea legumelor, fructelor și plantelor medicinale",
+    title: "Cultivarea legumelor, fructelor și plantelor medicinale",
     content:
       "Acestea pot reduce necesitatea de a cumpără produse de la magazin și constituie o sursă de hrană și medicamente naturale",
   },
@@ -161,7 +160,7 @@ export const Title = ({ isActive, title }) => {
   return (
     <div
       className={
-        "flex flex-row gap-4 w-full items-center pl-3 pr-4 group-hover:brightness-110 md:pr-8 md:pl-6 py-5 md:py-6 2xl:py-8  z-10 cursor-pointer  transition-all duration-500 " +
+        "flex flex-row gap-2 w-full items-center pl-3 pr-4 group-hover:brightness-110 md:pr-8 md:pl-6 py-5 md:py-6 2xl:py-8  z-10 cursor-pointer  transition-all duration-500 " +
         (isActive ? " brightness-150 " : " brightness-75")
       }
     >
