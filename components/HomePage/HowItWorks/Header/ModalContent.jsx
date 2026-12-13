@@ -16,13 +16,13 @@ const ModalContent = () => {
   }, []);
 
   return (
-    <motion.div className="relative flex h-fit flex-col justify-center items-center max-w-5xl gap-2 md:gap-8 px-2 py-10 md:py-16  md:px-6 bg-primary rounded-2xl sm:rounded-3xl border border-opacity-10 border-neutral-content ">
-      <div className="flex flex-col items-center md:flex-row gap-x-6 gap-y-2 lg:gap-8 w-full md:w-9/12">
+    <motion.div className="relative flex h-fit flex-col justify-center items-center max-w-5xl gap-2 md:gap-8 px-3 py-6 md:py-16 2xl:py-20 md:px-6 bg-primary rounded-2xl sm:rounded-3xl border border-opacity-10 border-neutral-content ">
+      <div className="flex flex-col items-center md:flex-row gap-x-6 gap-y-2 lg:gap-8 w-full md:w-10/12">
         <motion.span
           initial={{ opacity: 0, scale: 0.3, y: 10, filter: "blur(5px)" }}
           animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.4, 0, 0.1, 1] }}
-          className="text-neutral-content py-1 text-6xl md:text-6xl xl:text-8xl"
+          className="text-neutral py-1 text-6xl md:text-6xl xl:text-8xl"
         >
           <GiReceiveMoney />
         </motion.span>
@@ -30,7 +30,7 @@ const ModalContent = () => {
           initial={{ opacity: 0, scale: 0.95, filter: "blur(5px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.5, delay: 0.4, ease: [0.4, 0, 0.1, 1] }}
-          className="w-full  text-base leading-none my-3 tracking-wide text-center md:text-left text-balanc md:leading-snug md:text-lg lg:text-xl xl:text-2xl font-semibold  text-neutral-content opacity-80"
+          className="w-full big-shoulders text-xl brightness-150 leading-tight my-3 tracking-wide text-left text-pretty  lg:text-2xl xl:text-3xl 2xl:text-4xl font-semibold  text-neutral"
         >
           La Jardin Terra, fiecare proiect este unic și are o ofertă de preț
           personalizată. Costurile pentru proiectarea spațiilor verzi sunt

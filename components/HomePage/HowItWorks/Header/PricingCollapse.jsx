@@ -80,7 +80,7 @@ const AccordionItem = ({ i, item, active, setActive }) => {
         onClick={() => setActive(isActive ? null : i)}
         className={
           "flex flex-row cursor-pointer md:hover:scale-[1.01]  items-center transition-all duration-300 justify-between  " +
-          (isActive ? " opacity-100" : "opacity-70 hover:opacity-100")
+          (isActive ? " opacity-100" : "opacity-85 hover:opacity-100")
         }
       >
         <motion.h1 className="text-md  font-semibold text-neutral-content leading-tight tracking-wide sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl ">

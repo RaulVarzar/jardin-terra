@@ -101,20 +101,17 @@ const SectionTitle = () => {
       initial={{ opacity: 0, y: "10%", filter: "blur(6px)" }}
       animate={visible && { opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: 1, ease: [0.7, 0, 0.35, 1] }}
-      className="max-xl:px-1 text-pretty max-w-xl 2xl:max-w-2xl xl:sticky top-[15vh] text-2xl lg:text-3xl 2xl:text-4xl 3xl:text-5xl"
+      className="max-xl:px-1  text-balance  max-w-[675px] 2xl:max-w-2xl leading-tight xl:sticky top-[15vh] text-3xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl"
     >
-      <h1 className="inline  lg:pt-24 text-balance font-bold text-neutral-content text-center lg:text-right  max-w-4xl tracking-wide leading-tight uppercase">
+      <h1 className="inline  lg:pt-24 text-balance font-semibold text-neutral-content text-center lg:text-right  max-w-4xl tracking-wide leading-tight uppercase">
         Există mai multe elemente cheie în proiectarea unui spațiu verde
       </h1>
       <div className="relative inline">
-        <span className="absolute top-0 left-0 right-0 bottom-0 origin-center w-full h-10 lg:h-12 2xl:h-14 3xl:h-16 bg-base-content -rotate-1 translate-x-1 -z-10 -translate-y-1"></span>
+        <span className="absolute top-0 left-0 right-0 bottom-0 origin-center w-full h-11 lg:h-12 2xl:h-14 3xl:h-20 bg-base-content  -rotate-1 translate-x-1 -z-10 "></span>
         <h1 className=" pl-2.5 inline  font-bold text-neutral-content  tracking-wide leading-tight uppercase ">
           sustenabil
         </h1>
       </div>
-      <h1 className="inline  font-bold text-neutral-content tracking-wide leading-tight uppercase">
-        , inclusiv:
-      </h1>
     </motion.div>
   );
 };
@@ -124,9 +121,9 @@ const AccordionItem = ({ item, isActive, onClick }) => {
     <motion.li
       onClick={onClick}
       variants={itemVariants}
-      className=" relative font-medium leading-snug tracking-wide group text-neutral-content"
+      className=" relative font-medium leading-snug tracking-wide group text-neutral-content border-b border-neutral-content border-opacity-20 "
     >
-      <div className="relative flex w-full flex-col items-center cursor-pointer border-t border-neutral-content border-opacity-20 overflow-hidden">
+      <div className="relative flex w-full flex-col items-center cursor-pointer  overflow-hidden">
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 z-0 origin-bottom bg-base-content/20 transition-transform duration-500 ease-in-out ${
@@ -160,11 +157,11 @@ export const Title = ({ isActive, title }) => {
   return (
     <div
       className={
-        "flex flex-row gap-2 w-full items-center pl-3 pr-4 group-hover:brightness-110 md:pr-8 md:pl-6 py-5 md:py-6 2xl:py-8  z-10 cursor-pointer  transition-all duration-500 " +
+        "flex flex-row gap-2 w-full items-center pl-2 pr-3 group-hover:brightness-110 md:pr-8 md:pl-6 py-5 md:py-6 2xl:py-8  z-10 cursor-pointer  transition-all duration-500 " +
         (isActive ? " brightness-150 " : " brightness-75")
       }
     >
-      <h2 className="text-lg text-balance font-medium sm:tracking-wide md:text-2xl xl:text-3xl grow uppercase leading-tight">
+      <h2 className="text-[1.2rem] text-balance font-semibold sm:tracking-wide md:text-2xl xl:text-3xl grow uppercase leading-tight">
         {title}
       </h2>
       <motion.span

@@ -10,7 +10,7 @@ const DESCRIPTIONS = [
   "Spațiile verzi și grădinile sustenabile necesită o proiectare și o întreținere realizate într-un mod ecologic. Ele sunt gestionate astfel încât să minimizeze impactul negativ asupra mediului înconjurător și să contribuie la protejarea și îmbunătățirea sănătății și a ecosistemelor. ",
 ];
 
-const Description = ({ descriptionY }) => {
+const Description = ({}) => {
   const [activeDescription, setActiveDescription] = useState(0);
 
   const changeDescription = (direction) => {
@@ -21,10 +21,7 @@ const Description = ({ descriptionY }) => {
   };
 
   return (
-    <motion.div
-      style={{ y: descriptionY }}
-      className="flex justify-start grow  items-end pt-4 md:pt-6 xl:pt-8"
-    >
+    <motion.div className="flex justify-start grow  items-end pt-4 md:pt-6 xl:pt-8">
       <div className="w-full max-w-3xl xl:max-w-2xl 3xl:max-w-3xl">
         <div className="grid w-full">
           {/* {DESCRIPTIONS.map((description, index) => (
@@ -49,6 +46,13 @@ const Description = ({ descriptionY }) => {
           ))} */}
 
           <WordOpacityAnimation
+            startThreshold={0.1}
+            completeThreshold={0.4}
+            startOpacity={0.05}
+            blur
+            blurAmount={3}
+            blurStartThreshold={0.13}
+            blurCompleteThreshold={0.4}
             className="text-base sm:text-md max-w-3xl max-md:pl-4 md:text-lg 2xl:text-2xl text-pretty  text-right leading-tight sm:leading-snug md:tracking-wide text-neutral-content opacity-80 font-light"
             text="Serviciile noastre de proiectare și amenajare a spațiilor verzi implică și evaluarea    impactului activității noastre asupra mediului. În procesul de evaluare, ținem cont de responsabilitatea ecologică a spațiului, de biodiversitatea acestuia și compoziția materialelor utilizate."
           />

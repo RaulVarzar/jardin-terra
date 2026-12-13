@@ -4,53 +4,32 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import PricingButton from "./PricingButton.jsx";
 
 import { useRef } from "react";
-import { TextReveal } from "../../../utils/animations.jsx";
 import useScreenWidth from "../../../utils/useScreenWidth";
-import SplitLinesAnimation from "../../../utils/SplitLinesAnimation.jsx";
-
-const titleVariants = {
-  hidden: {
-    y: "10%",
-    filter: "blur(10px)",
-    opacity: 0,
-    transition: { duration: 0.7, delay: 0.1, ease: [0.45, 0, 0.15, 1] },
-  },
-  visible: {
-    y: "0%",
-    filter: "blur(0px)",
-    opacity: 1,
-    transition: { duration: 1.2, delay: 0.2, ease: [0.45, 0, 0.15, 1] },
-  },
-  exit: {
-    y: "15%",
-    filter: "blur(10px)",
-    opacity: 0,
-    transition: { duration: 0.8, delay: 0, ease: [0.45, 0, 0.15, 1] },
-  },
-};
+import TitleRowReveal from "../../../utils/TitleRowReveal";
+import WordOpacityAnimation from "../../../utils/WordOpacityAnimation";
 
 export const HowItWorksHeader = () => {
   const exitHelper = useRef(null);
   const elementRef = useRef(null);
   const isMobile = useScreenWidth();
 
-  const { scrollYProgress } = useScroll({
-    target: exitHelper,
-    offset: ["end 0.7", "end 0.5"],
-  });
-  const { scrollYProgress: headerExit } = useScroll({
-    target: exitHelper,
-    offset: ["start end", "end 0.5"],
-  });
-  const { scrollYProgress: elementProgress } = useScroll({
-    target: elementRef,
-    offset: ["start end", "start"],
-  });
+  // const { scrollYProgress } = useScroll({
+  //   target: exitHelper,
+  //   offset: ["end 0.7", "end 0.5"],
+  // });
+  // const { scrollYProgress: headerExit } = useScroll({
+  //   target: exitHelper,
+  //   offset: ["start end", "end 0.5"],
+  // });
+  // const { scrollYProgress: elementProgress } = useScroll({
+  //   target: elementRef,
+  //   offset: ["start end", "start"],
+  // });
 
-  const opacity = useTransform(scrollYProgress, [0, 1], ["100%", "0%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], ["100%", "97%"]);
-  const y = useTransform(elementProgress, [0, 1], ["20vh", "0vh"]);
-  const exitY = useTransform(headerExit, [0, 1], ["0vh", "-15vh"]);
+  // const opacity = useTransform(scrollYProgress, [0, 1], ["100%", "0%"]);
+  // const scale = useTransform(scrollYProgress, [0, 1], ["100%", "97%"]);
+  // const y = useTransform(elementProgress, [0, 1], ["20vh", "0vh"]);
+  // const exitY = useTransform(headerExit, [0, 1], ["0vh", "-15vh"]);
 
   return (
     <>
@@ -58,7 +37,7 @@ export const HowItWorksHeader = () => {
         // style={{ opacity, y }}
         ref={elementRef}
         className={
-          "flex gap-3 lg:gap-12 xl:gap-16 3xl:gap-10 sm:px-12  relative top-[0vh] z-1 mx-auto inset-x-0 2xl:min-w-[1200px] px-4 md:px-20 xl:px-36 2xl:px-48 3xl:px-48 max-w-[2560px] flex-col md:flex-row w-full justify-center items-center pt-[20vh] lg:pt-[30vh] mb-12 xl:mb-16 " +
+          "flex gap-3 lg:gap-12 xl:gap-16 3xl:gap-10 sm:px-12  relative top-[0vh] z-1 mx-auto inset-x-0 2xl:min-w-[1200px] px-4 md:px-10 xl:px-16 2xl:px-32 3xl:px-48 max-w-[2560px] flex-col md:flex-row w-full  md:items-start justify-center items-center pt-[20vh] lg:pt-[30vh] mb-12 xl:mb-16 " +
           (isMobile ? " " : " ")
         }
       >
@@ -75,11 +54,22 @@ export const HowItWorksHeader = () => {
 
 const HowItWorksTitle = () => {
   return (
-    <TextReveal duration={0.9} threshold={10}>
-      <motion.h3 className="text-7xl font-black text-left md:text-left big-shoulders text-neutral-content leading-none uppercase md:text-8xl xl:text-8xl  2xl:text-[5.6vw]">
-        Modul de lucru
-      </motion.h3>
-    </TextReveal>
+    <TitleRowReveal className="flex w-full flex-wrap items-baseline gap-x-3  text-left md:text-left big-shoulders text-neutral-content leading-none tracking-tight uppercase">
+      <TitleRowReveal.Row
+        startThreshold={0.2}
+        endThreshold={0.45}
+        className="text-[23vw] font-bold  md:text-9xl lg:text-[8rem]  2xl:text-[7.5vw] 3xl:text-[8.5vw]"
+      >
+        Modul de
+      </TitleRowReveal.Row>
+      <TitleRowReveal.Row
+        startThreshold={0.2}
+        endThreshold={0.45}
+        className="text-[30vw] font-bold  md:text-[9rem] lg:text-[11rem]  2xl:text-[7.5vw] 3xl:text-[8.5vw]"
+      >
+        lucru
+      </TitleRowReveal.Row>
+    </TitleRowReveal>
   );
 };
 
@@ -87,19 +77,19 @@ export default HowItWorksHeader;
 
 const HowItWorksIntro = () => {
   return (
-    <motion.span className="  w-full flex flex-row flex-wrap  justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[820px] ">
-      <SplitLinesAnimation
-        initialDelay={0.1}
-        duration={1}
-        once={true}
-        margin={15}
-        textAlign="right"
+    <motion.span className="  w-full flex flex-row flex-wrap md:mt-8 xl:mt-12 justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[600px] ">
+      <WordOpacityAnimation
+        startThreshold={0.25}
+        completeThreshold={0.5}
+        startOpacity={0.1}
+        blur
+        blurAmount={3}
+        blurStartThreshold={0.27}
+        blurCompleteThreshold={0.52}
         text="Înainte de a trece la lopată și săpăligă, analizăm dimensiunile și forma
         spațiului tău verde. Apoi, ascultăm cu atenție dorințele tale și începem
-        proiectarea grădinii. Suntem consultanții peisagiști pe care te poți
-        baza pentru a avea propriul tău colț de natură, în armonie cu nevoile
-        tale personale sau profesionale."
-        className="text-center xl:text-md 2xl:text-lg 3xl:text-2xl  text-base-content font-light leading-tight tracking-tight  text-base"
+        proiectarea grădinii."
+        className="text-right text-pretty text-3xl md:text-2xl lg:text-4xl xl:text-5xl 3xl:text-5xl big-shoulders text-base-content font-medium leading-tight tracking-normal"
       />
     </motion.span>
   );

@@ -14,7 +14,7 @@ const PricingButton = () => {
   const [hovering, setHovering] = useState(false);
 
   return (
-    <motion.div className="grid place-items-center relative mt-8 mb-12">
+    <motion.div className="grid place-items-center relative mt-4 mb-8">
       <FadeIn delay={0.1} duration={1.1} offset={70} threshold={0.1}>
         <MagneticButton amount={[18, 12]} magnify={1.1}>
           <motion.button

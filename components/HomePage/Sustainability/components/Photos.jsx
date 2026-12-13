@@ -27,7 +27,7 @@ const Photos = ({ photoY, photoYY }) => {
   return (
     <div
       ref={cardsRef}
-      className="relative w-full px-2 flex gap-y-16 gap-x-12 xl:gap-y-24 flex-col lg:flex-row items-center justify-center z-20 mx-auto pb-12 min-h-scree"
+      className="relative w-full px-2 flex gap-y-16 gap-x-12 xl:gap-y-24 flex-col lg:flex-row items-center justify-center z-20 mx-auto pb-2 min-h-scree"
     >
       <motion.div
         style={{ y: photoY }}

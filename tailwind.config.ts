@@ -87,7 +87,7 @@ const config: Config = {
           "secondary-content": "#1d261f",
 
           "base-content": "#4f564e",
-          neutral: "#1d201e",
+          neutral: "#c5c9c0",
           "neutral-content": "#f6fdf9",
           error: "#84261f",
         },
