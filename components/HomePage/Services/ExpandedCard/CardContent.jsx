@@ -41,7 +41,7 @@ const CardContent = ({ item }) => {
       <div
         ref={contentRef}
         data-lenis-prevent
-        className="flex h-full min-h-0 w-full touch-pan-y flex-col overscroll-contain overflow-y-auto px-2 pt-10 pb-4 sm:gap-2 md:py-12 sm:px-3 lg:px-4 xl:px-6 2xl:px-8 max-w-8xl"
+        className="flex h-full min-h-0 w-full touch-pan-y flex-col overscroll-contain overflow-y-auto px-2 pt-4 pb-4 sm:gap-2 md:py-4 sm:px-3 lg:px-4 xl:px-6 2xl:px-8 max-w-8xl"
       >
         <motion.h1
           layoutId={title}

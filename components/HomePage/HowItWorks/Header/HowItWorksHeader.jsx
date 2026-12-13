@@ -79,13 +79,13 @@ const HowItWorksIntro = () => {
   return (
     <motion.span className="  w-full flex flex-row flex-wrap md:mt-8 xl:mt-12 justify-end max-w-lg 2xl:max-w-xl 3xl:max-w-[600px] ">
       <WordOpacityAnimation
-        startThreshold={0.3}
-        completeThreshold={0.83}
+        startThreshold={0.2}
+        completeThreshold={0.53}
         startOpacity={0.0}
         blur
         blurAmount={3}
-        blurStartThreshold={0.32}
-        blurCompleteThreshold={0.88}
+        blurStartThreshold={0.22}
+        blurCompleteThreshold={0.57}
         text="Înainte de a trece la lopată și săpăligă, analizăm dimensiunile și forma
         spațiului tău verde. Apoi, ascultăm cu atenție dorințele tale și începem
         proiectarea grădinii."

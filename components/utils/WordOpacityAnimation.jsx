@@ -56,6 +56,7 @@ const WordOpacityAnimation = ({
   blurAmount = 6,
   blurStartThreshold = startThreshold,
   blurCompleteThreshold = completeThreshold,
+  targetRef,
   className = "",
   ...props
 }) => {
@@ -87,8 +88,11 @@ const WordOpacityAnimation = ({
   const tokens = text.split(/(\s+)/);
   const wordCount = tokens.filter((token) => !/^\s*$/.test(token)).length;
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start start"],
+    target: targetRef ?? ref,
+    offset: targetRef
+      ? ["start end", "end end"]
+      : ["start end", "end start"],
+    layoutEffect: false,
   });
   const opacityProgress = useTransform(
     scrollYProgress,

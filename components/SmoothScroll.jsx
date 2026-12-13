@@ -6,9 +6,9 @@ function SmoothScroll({ children }) {
     <ReactLenis
       root
       options={{
-        duration: 1.5,
+        duration: 1.7,
         smoothTouch: true,
-        wheelMultiplier: 0.7,
+        wheelMultiplier: 0.6,
         syncTouch: true,
         syncTouchLerp: 0.075,
         touchMultiplier: 1.5,

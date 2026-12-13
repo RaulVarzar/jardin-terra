@@ -16,9 +16,17 @@ import ProgressBar from "./ProgressBar";
  * - Calls onOpen(id) when the inner button is pressed.
  * - Important: this component does NOT render the expanded overlay.
  */
-function SharedLayoutPreview({ id, layoutId, onOpen, children }) {
+function SharedLayoutPreview({
+  id,
+  layoutId,
+  onOpen,
+  children,
+}) {
   return (
-    <motion.div layoutId={layoutId} className="flex-shrink-0 max-sm:w-full">
+    <motion.div
+      layoutId={layoutId}
+      className="flex-shrink-0 max-sm:w-full"
+    >
       {typeof children === "function"
         ? children({ open: () => onOpen(id) })
         : children}

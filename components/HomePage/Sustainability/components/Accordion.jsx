@@ -121,12 +121,12 @@ const AccordionItem = ({ item, isActive, onClick }) => {
     <motion.li
       onClick={onClick}
       variants={itemVariants}
-      className=" relative font-medium leading-snug tracking-wide group text-neutral-content border-b border-neutral-content border-opacity-20 "
+      className=" relative font-medium leading-snug tracking-wide group text-neutral-content border-t border-neutral-content border-opacity-20 "
     >
       <div className="relative flex w-full flex-col items-center cursor-pointer  overflow-hidden">
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-0 origin-bottom bg-base-content/20 transition-transform duration-500 ease-in-out ${
+          className={`pointer-events-none absolute inset-0 z-0 origin-top bg-base-content/20 transition-transform duration-500 ease-in-out ${
             isActive ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
           }`}
         />

@@ -8,7 +8,7 @@ const PHOTOS = ["home2.png"];
 
 const Carousel = ({ scrollYProgress, clipPath }) => {
   // const y = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const y = useTransform(scrollYProgress, [0, 0.1], ["-10%", "0%"]);
 
   return (
     <FadeIn
@@ -20,7 +20,7 @@ const Carousel = ({ scrollYProgress, clipPath }) => {
       className="relative min-h-[90vh]  w-full h-full flex group p-12 z-10 overflow-hidden"
     >
       <motion.div
-        // style={{ y, scale: 1.15 }}
+        style={{ y, scale: 1 }}
         className=" w-full h-full brightness-90 absolute  inset-0"
       >
         <Image

@@ -7,13 +7,15 @@ const TitleRowReveal = ({
   as = "h3",
   children,
   className = "",
+  targetRef,
   ...props
 }) => {
   const ref = useRef(null);
   const MotionHeading = motion[as];
   const { scrollYProgress } = useScroll({
-    target: ref,
+    target: targetRef ?? ref,
     offset: ["start end", "start start"],
+    layoutEffect: false,
   });
 
   const rows = Children.map(children, (child) =>

@@ -10,10 +10,9 @@ export const NavbarLink = ({ hovering, setHovering, content, closeNavbar }) => {
     if (targetElement) {
       const scrollToOptions = {
         offset: 0,
-        lerp: 0.1,
-        duration: 2,
+        duration: 2.5,
         easing: (t) => {
-          return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         },
         immediate: false,
         lock: true,
